@@ -98,7 +98,8 @@ class Demo:
             if node not in self.nodes:
                 return None, error(404, "not_found", f"unknown node: {node}.")
             qs = [q for q in qs if self._under(q["lo_path_id"], node)]
-        allowed = {"type": set(registry.TYPES), "difficulty": set(registry.DIFFICULTIES), "language": {"ar", "en"}}
+        allowed = {"type": set(registry.TYPES), "style": registry.ALL_STYLES, "difficulty": set(registry.DIFFICULTIES),
+                   "language": {"ar", "en"}}
         for param, field in self.FILTERS.items():
             if not params.get(param):
                 continue

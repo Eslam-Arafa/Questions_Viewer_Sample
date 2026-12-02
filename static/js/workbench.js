@@ -97,7 +97,8 @@
     $("list-status").hidden = false;
     $("list-status").textContent = t("list.loading");
     try {
-      const res = await api("questions", { node: state.node, type: $("f-type").value, difficulty: $("f-difficulty").value,
+      const res = await api("questions", { node: state.node, type: $("f-type").value, style: $("f-style").value,
+                                           difficulty: $("f-difficulty").value,
                                            limit: 50, cursor: fresh ? "" : state.cursor });
       state.questions.push(...res.data);
       state.cursor = res.meta.next_cursor;
@@ -127,6 +128,7 @@
       el("span", { className: "q-item-top" },
         el("b", { textContent: `${i + 1}` }),
         el("span", { className: "chip", textContent: data.labels.types[q.type] || q.type }),
+        el("span", { className: "q-item-style", textContent: t(`style.${q.style}`) }),
         el("span", { className: `diff d-${q.difficulty}`, textContent: t(`difficulty.${q.difficulty}`) })),
       Object.assign(el("span", { className: "q-item-text", dir: q.language === "en" ? "ltr" : "rtl" }), { innerHTML: text })));
     }));
@@ -253,7 +255,22 @@
   $("o-tries").addEventListener("change", (e) => { state.tries = e.target.value === "auto" ? "auto" : Number(e.target.value); save(); loadFrame(); });
   $("o-shuffle").addEventListener("change", (e) => { state.shuffle = e.target.checked; save(); loadFrame(); });
   $("o-meta").addEventListener("change", (e) => { state.meta = e.target.checked; save(); loadFrame(); });
-  $("f-type").addEventListener("change", () => state.node && loadQuestions(true));
+  // Style follows type: with a type chosen, only its styles; with "All", every style grouped by type.
+  // A style that doesn't belong to the newly chosen type is cleared.
+  function fillStyles() {
+    const sel = $("f-style"), type = $("f-type").value, keep = sel.value;
+    const option = (s) => el("option", { value: s, textContent: t(`style.${s}`) });
+    const all = el("option", { value: "", textContent: t("filter.all") });
+    if (type) sel.replaceChildren(all, ...data.labels.styles[type].map(option));
+    else {
+      sel.replaceChildren(all, ...Object.entries(data.labels.styles).map(([ty, styles]) =>
+        el("optgroup", { label: data.labels.types[ty] || ty }, ...styles.map(option))));
+    }
+    sel.value = [...sel.options].some((o) => o.value === keep) ? keep : "";
+  }
+  fillStyles();
+  $("f-type").addEventListener("change", () => { fillStyles(); if (state.node) loadQuestions(true); });
+  $("f-style").addEventListener("change", () => state.node && loadQuestions(true));
   $("f-difficulty").addEventListener("change", () => state.node && loadQuestions(true));
   $("more-btn").addEventListener("click", () => loadQuestions(false));
   new ResizeObserver(layout).observe($("stage-main"));

@@ -97,3 +97,12 @@ the event log under it. Now:
 - Fit never scales above 100 % (the real size is the sharpest).
 At 1440×900 with the list shown: phone 89 % (was 71–79 %), laptop 98 % (was 59 %), tablet 63 %
 (portrait tablets are limited by the screen height; rotate for landscape).
+
+### 2.10 Style filter (user request, 2026-12-02)
+The question list filters by **type, style and difficulty** (Online_Bank's `style` parameter). The
+style list follows the type: with a type chosen, only its styles; with "All", every style grouped by
+type (a style alone is a valid filter). Changing the type clears a style that doesn't belong to it.
+The styles per type are the registry's, without the planned ones (`viewer/registry.py` `STYLES`,
+the same lists as the API reference §3); their names are the `style.*` strings. The filters sit one
+per row with the label beside the select, so long names stay readable, and each listed question
+shows its style next to its type. The demo source answers 422 for an unknown style, like the API.

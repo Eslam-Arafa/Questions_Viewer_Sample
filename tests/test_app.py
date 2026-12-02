@@ -45,6 +45,9 @@ def test_question_list_filters_and_paging(client):
     assert len(res["data"]) == 2 and all(q["type"] in ("fill_blank", "true_false") for q in res["data"])
     page2 = client.get(f"/api/questions?node=900-1&type=fill_blank,true_false&limit=2&cursor={res['meta']['next_cursor']}").get_json()
     assert {q["id"] for q in page2["data"]}.isdisjoint(q["id"] for q in res["data"])
+    res = client.get("/api/questions?node=900-1&type=mcq_single&style=calculation").get_json()
+    assert res["data"] and all(q["style"] == "calculation" and q["type"] == "mcq_single" for q in res["data"])
+    assert client.get("/api/questions?style=no_such_style").status_code == 422
     bad = client.get("/api/questions?type=essay")
     assert bad.status_code == 422 and bad.get_json()["error"]["code"] == "validation_error"
     assert client.get("/api/questions?limit=500").status_code == 422
@@ -145,3 +148,13 @@ def test_proxy_explains_cloudflare_and_network_failures():
     client, _ = _proxy(exc=requests.ConnectionError("down"))
     body = client.get("/api/cco/standards").get_json()
     assert body["error"]["code"] == "upstream_unavailable" and "obk_key" not in json.dumps(body)
+
+
+def test_styles_per_type_for_the_style_filter():
+    from viewer import registry
+    styles = registry.labels("ar")["styles"]
+    assert list(styles) == ["mcq_single", "mcq_multiple", "true_false", "fill_blank"]
+    assert styles["mcq_multiple"] == ["select_all_that_apply", "select_exactly_n", "negative_select", "scenario_based"]
+    assert "assertion_reason" not in styles["mcq_single"]        # planned styles are not published
+    assert "fact_or_opinion" in styles["true_false"]             # listed in the API reference
+    assert set(styles["fill_blank"]) == {"single_blank", "multiple_blanks", "first_letter_hint", "term_from_definition"}

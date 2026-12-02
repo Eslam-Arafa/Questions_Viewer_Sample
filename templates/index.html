@@ -32,6 +32,8 @@
           <label>{{ t['filter.type'] }}
             <select id="f-type"><option value="">{{ t['filter.all'] }}</option>
               {% for key, label in data.labels.types.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+          <label>{{ t['filter.style'] }}
+            <select id="f-style"><option value="">{{ t['filter.all'] }}</option></select></label>
           <label>{{ t['filter.difficulty'] }}
             <select id="f-difficulty"><option value="">{{ t['filter.all'] }}</option>
               {% for d in data.labels.difficulties %}<option value="{{ d }}">{{ t['difficulty.' ~ d] }}</option>{% endfor %}</select></label>
