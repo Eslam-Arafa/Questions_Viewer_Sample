@@ -1,0 +1,804 @@
+{
+ "nodes": [
+  {
+   "path_id": "900-1",
+   "name": "معيار تجريبي (Demo)",
+   "parent_path_id": null,
+   "depth": 0,
+   "is_lo": false,
+   "sort_order": 0
+  },
+  {
+   "path_id": "900-1-7",
+   "name": "الصف السابع",
+   "parent_path_id": "900-1",
+   "depth": 1,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-10",
+   "name": "العلوم",
+   "parent_path_id": "900-1-7",
+   "depth": 2,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-10=101",
+   "name": "الوحدة الأولى: النبات",
+   "parent_path_id": "900-1-7-10",
+   "depth": 3,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-10=101-201",
+   "name": "البناء الضوئي",
+   "parent_path_id": "900-1-7-10=101",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-10=101-201-3001",
+   "name": "يوضح مدخلات ونواتج عملية البناء الضوئي",
+   "parent_path_id": "900-1-7-10=101-201",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-10=101-202",
+   "name": "التفاعلات الكيميائية",
+   "parent_path_id": "900-1-7-10=101",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 2
+  },
+  {
+   "path_id": "900-1-7-10=101-202-3002",
+   "name": "يكتب معادلات كيميائية موزونة",
+   "parent_path_id": "900-1-7-10=101-202",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-20",
+   "name": "الرياضيات",
+   "parent_path_id": "900-1-7",
+   "depth": 2,
+   "is_lo": false,
+   "sort_order": 2
+  },
+  {
+   "path_id": "900-1-7-20=102",
+   "name": "الوحدة الثانية: الجبر والهندسة",
+   "parent_path_id": "900-1-7-20",
+   "depth": 3,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-20=102-203",
+   "name": "المعادلات الخطية",
+   "parent_path_id": "900-1-7-20=102",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-20=102-203-3003",
+   "name": "يحل معادلات خطية بمتغير واحد",
+   "parent_path_id": "900-1-7-20=102-203",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-20=102-204",
+   "name": "المثلثات",
+   "parent_path_id": "900-1-7-20=102",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 2
+  },
+  {
+   "path_id": "900-1-7-20=102-204-3004",
+   "name": "يجد قياس زاوية مجهولة في مثلث",
+   "parent_path_id": "900-1-7-20=102-204",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-30",
+   "name": "Physics (English)",
+   "parent_path_id": "900-1-7",
+   "depth": 2,
+   "is_lo": false,
+   "sort_order": 3
+  },
+  {
+   "path_id": "900-1-7-30=103",
+   "name": "Unit 3: Motion",
+   "parent_path_id": "900-1-7-30",
+   "depth": 3,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-30=103-205",
+   "name": "Speed",
+   "parent_path_id": "900-1-7-30=103",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-30=103-205-3005",
+   "name": "Calculates average speed from distance and time",
+   "parent_path_id": "900-1-7-30=103-205",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  },
+  {
+   "path_id": "900-1-7-30=103-206",
+   "name": "السرعة (عربي)",
+   "parent_path_id": "900-1-7-30=103",
+   "depth": 4,
+   "is_lo": false,
+   "sort_order": 2
+  },
+  {
+   "path_id": "900-1-7-30=103-206-3006",
+   "name": "يحسب السرعة المتوسطة بوحدات مختلفة",
+   "parent_path_id": "900-1-7-30=103-206",
+   "depth": 5,
+   "is_lo": true,
+   "sort_order": 1
+  }
+ ],
+ "questions": [
+  {
+   "id": "900-1-7-10=101-201-3001_0001",
+   "num_id": 10000000,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-201-3001",
+   "type": "mcq_single",
+   "style": "direct_question",
+   "language": "ar",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "remember"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "اختر الإجابة الصحيحة.",
+    "question": "ما الغاز الذي ينتج عن عملية البناء الضوئي؟",
+    "options": [
+     {
+      "text": "الأكسجين",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "ثاني أكسيد الكربون",
+      "is_correct": false,
+      "wrong_explanation": "هو مادة متفاعلة تدخل في العملية، وليس ناتجًا منها."
+     },
+     {
+      "text": "النيتروجين",
+      "is_correct": false,
+      "wrong_explanation": "لا يشارك النيتروجين في عملية البناء الضوئي."
+     },
+     {
+      "text": "الهيدروجين",
+      "is_correct": false,
+      "wrong_explanation": "لا ينطلق الهيدروجين كغاز في هذه العملية."
+     }
+    ],
+    "correct_answer_explanation": "يستخدم النبات ثاني أكسيد الكربون والماء وضوء الشمس ليصنع الجلوكوز. ويطلق الأكسجين ناتجًا ثانويًا.",
+    "wrong_answers_explanation": null,
+    "tip1": "فكّر في الغاز الذي نتنفسه.",
+    "tip2": "تذكّر نواتج العملية التي تحدث في البلاستيدات الخضراء."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-10=101-201-3001_0002",
+   "num_id": 10000001,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-201-3001",
+   "type": "mcq_multiple",
+   "style": "select_all_that_apply",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "understand"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "اختر كل الإجابات الصحيحة.",
+    "question": "أيّ مما يلي من المواد الخام اللازمة لعملية البناء الضوئي؟",
+    "options": [
+     {
+      "text": "الماء",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "ثاني أكسيد الكربون",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "الأكسجين",
+      "is_correct": false,
+      "wrong_explanation": "الأكسجين ناتج من العملية وليس مادة خام."
+     },
+     {
+      "text": "الجلوكوز",
+      "is_correct": false,
+      "wrong_explanation": "الجلوكوز هو الغذاء الذي تصنعه العملية."
+     },
+     {
+      "text": "النيتروجين",
+      "is_correct": false,
+      "wrong_explanation": "لا يدخل النيتروجين في هذه العملية."
+     }
+    ],
+    "correct_answer_explanation": "المواد الخام هي الماء وثاني أكسيد الكربون، وتتحول بوجود الضوء والكلوروفيل إلى جلوكوز وأكسجين.",
+    "wrong_answers_explanation": null,
+    "tip1": "المواد الخام هي ما يدخل إلى العملية، لا ما يخرج منها.",
+    "tip2": "يمتص النبات إحداها من التربة والأخرى من الهواء."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-10=101-201-3001_0003",
+   "num_id": 10000002,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-201-3001",
+   "type": "true_false",
+   "style": "simple_statement",
+   "language": "ar",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "understand"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "حدّد ما إذا كانت العبارة صحيحة أم خاطئة.",
+    "question": "ينتج النبات ثاني أكسيد الكربون في عملية البناء الضوئي.",
+    "is_true": false,
+    "correction": "ينتج النبات الأكسجين في عملية البناء الضوئي.",
+    "correct_answer_explanation": "ثاني أكسيد الكربون مادة متفاعلة في البناء الضوئي، أما الناتج الغازي فهو الأكسجين.",
+    "wrong_answers_explanation": "قد يخلط الطالب بين التنفس الخلوي (الذي ينتج ثاني أكسيد الكربون) والبناء الضوئي.",
+    "tip1": "فرّق بين ما يدخل إلى العملية وما يخرج منها.",
+    "tip2": "تذكّر معادلة البناء الضوئي."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-10=101-201-3001_0004",
+   "num_id": 10000003,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-201-3001",
+   "type": "fill_blank",
+   "style": "single_blank",
+   "language": "ar",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "remember"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "أكمل الفراغ بالكلمة المناسبة.",
+    "question": "تسمى العملية التي يصنع بها النبات غذاءه بوجود الضوء {{1}}.",
+    "blanks": [
+     {
+      "number": 1,
+      "accepted_answers": [
+       "البناء الضوئي",
+       "التمثيل الضوئي"
+      ],
+      "hint": null
+     }
+    ],
+    "correct_answer_explanation": "يصنع النبات غذاءه (الجلوكوز) بعملية البناء الضوئي، وتسمى أيضًا التمثيل الضوئي.",
+    "wrong_answers_explanation": "يخلط بعض الطلاب بينها وبين التنفس، وهو عملية تفكيك الغذاء لا صنعه.",
+    "tip1": "العملية تحتاج إلى ضوء.",
+    "tip2": "يحدث هذا في الأوراق الخضراء."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-10=101-201-3001_0005",
+   "num_id": 10000004,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-201-3001",
+   "type": "fill_blank",
+   "style": "first_letter_hint",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "remember"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "أكمل الفراغ.",
+    "question": "تسمى الصبغة الخضراء التي تمتص الضوء في النبات {{1}}.",
+    "blanks": [
+     {
+      "number": 1,
+      "accepted_answers": [
+       "الكلوروفيل",
+       "كلوروفيل",
+       "اليخضور"
+      ],
+      "hint": "ا"
+     }
+    ],
+    "correct_answer_explanation": "الكلوروفيل (اليخضور) صبغة خضراء في البلاستيدات تمتص طاقة الضوء.",
+    "wrong_answers_explanation": null,
+    "tip1": "توجد هذه الصبغة داخل البلاستيدات الخضراء.",
+    "tip2": "تعطي الأوراق لونها الأخضر."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-10=101-202-3002_0001",
+   "num_id": 10000005,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-10=101-202-3002",
+   "type": "mcq_single",
+   "style": "calculation",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "اختر الإجابة الصحيحة.",
+    "question": "ما المعامل الذي يجب وضعه أمام \\(\\ce{H2O}\\) لوزن المعادلة \\(\\ce{2H2 + O2 -> ?H2O}\\)؟",
+    "options": [
+     {
+      "text": "\\(2\\)",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "\\(1\\)",
+      "is_correct": false,
+      "wrong_explanation": "عندها تكون ذرات الأكسجين في النواتج 1 وفي المتفاعلات 2."
+     },
+     {
+      "text": "\\(4\\)",
+      "is_correct": false,
+      "wrong_explanation": "عندها يصبح عدد ذرات الهيدروجين في النواتج 8 وهو أكثر من 4."
+     },
+     {
+      "text": "\\(3\\)",
+      "is_correct": false,
+      "wrong_explanation": "لا يساوي هذا المعامل بين ذرات الطرفين."
+     }
+    ],
+    "correct_answer_explanation": "في المتفاعلات 4 ذرات هيدروجين و2 أكسجين. بوضع المعامل 2 أمام الماء نحصل على \\(\\ce{2H2O}\\): 4 ذرات هيدروجين و2 أكسجين. فتتساوى الذرات في الطرفين.",
+    "wrong_answers_explanation": null,
+    "tip1": "عدّ ذرات الأكسجين في الطرفين أولًا.",
+    "tip2": "كل جزيء ماء فيه ذرة أكسجين واحدة."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-20=102-203-3003_0001",
+   "num_id": 10000006,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-20=102-203-3003",
+   "type": "mcq_single",
+   "style": "calculation",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "اختر الإجابة الصحيحة.",
+    "question": "ما حل المعادلة \\( 3x + 2 = 14 \\)؟",
+    "options": [
+     {
+      "text": "\\( x = 4 \\)",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "\\( x = \\frac{16}{3} \\)",
+      "is_correct": false,
+      "wrong_explanation": "أضفت 2 بدلًا من طرحه."
+     },
+     {
+      "text": "\\( x = 12 \\)",
+      "is_correct": false,
+      "wrong_explanation": "طرحت 2 ولم تقسم على 3."
+     },
+     {
+      "text": "\\( x = 36 \\)",
+      "is_correct": false,
+      "wrong_explanation": "ضربت في 3 بدلًا من القسمة."
+     }
+    ],
+    "correct_answer_explanation": "نطرح 2 من الطرفين: \\( 3x = 12 \\). نقسم الطرفين على 3: \\( x = 4 \\). التحقق: \\( 3(4) + 2 = 14 \\).",
+    "wrong_answers_explanation": null,
+    "tip1": "ابدأ بعزل الحد الذي فيه \\(x\\).",
+    "tip2": "ما العملية العكسية للضرب في 3؟"
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-20=102-203-3003_0002",
+   "num_id": 10000007,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-20=102-203-3003",
+   "type": "fill_blank",
+   "style": "multiple_blanks",
+   "language": "ar",
+   "difficulty": "hard",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "أكمل الفراغات.",
+    "question": "معادلة المستقيم الذي ميله 2 ويقطع محور \\(y\\) عند 3 هي \\( y = {{1}}x + {{2}} \\)، ويمر بالنقطة (1, {{3}}).",
+    "blanks": [
+     {
+      "number": 1,
+      "accepted_answers": [
+       "2"
+      ],
+      "hint": null
+     },
+     {
+      "number": 2,
+      "accepted_answers": [
+       "3"
+      ],
+      "hint": null
+     },
+     {
+      "number": 3,
+      "accepted_answers": [
+       "5"
+      ],
+      "hint": null
+     }
+    ],
+    "correct_answer_explanation": "صيغة الميل والمقطع \\( y = mx + b \\). الميل \\( m = 2 \\) والمقطع \\( b = 3 \\). عند \\( x = 1 \\): \\( y = 2(1) + 3 = 5 \\).",
+    "wrong_answers_explanation": "يخلط بعض الطلاب بين الميل والمقطع في الصيغة.",
+    "tip1": "استخدم الصيغة \\( y = mx + b \\).",
+    "tip2": "عوّض \\( x = 1 \\) لتجد \\(y\\)."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-20=102-203-3003_0003",
+   "num_id": 10000008,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-20=102-203-3003",
+   "type": "mcq_multiple",
+   "style": "select_exactly_n",
+   "language": "ar",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "understand"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "اختر إجابتين.",
+    "question": "أيّ القيم الآتية حلٌّ للمعادلة \\( x^2 = 9 \\)؟",
+    "options": [
+     {
+      "text": "\\( 3 \\)",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "\\( -3 \\)",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "\\( 9 \\)",
+      "is_correct": false,
+      "wrong_explanation": "\\( 9^2 = 81 \\)."
+     },
+     {
+      "text": "\\( 4.5 \\)",
+      "is_correct": false,
+      "wrong_explanation": "قسمت على 2 بدلًا من الجذر."
+     }
+    ],
+    "correct_answer_explanation": "\\( 3^2 = 9 \\) و\\( (-3)^2 = 9 \\)، فللمعادلة حلان.",
+    "wrong_answers_explanation": null,
+    "tip1": "مربع العدد السالب موجب.",
+    "tip2": "ما العدد الذي مربعه 9؟"
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-20=102-204-3004_0001",
+   "num_id": 10000009,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-20=102-204-3004",
+   "type": "mcq_single",
+   "style": "svg_figure",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "اختر الإجابة الصحيحة.",
+    "question": "في المثلث \\(ABC\\) المرسوم، ما قياس الزاوية \\(x\\)؟",
+    "figure": {
+     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 400\" width=\"600\" height=\"400\"><rect width=\"600\" height=\"400\" fill=\"#ffffff\"/><polygon points=\"80,340 520,340 230,70\" fill=\"#eef4ff\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><path d=\"M 140 340 A 60 60 0 0 0 117 296\" fill=\"none\" stroke=\"#b54708\" stroke-width=\"3\"/><path d=\"M 460 340 A 60 60 0 0 1 478 300\" fill=\"none\" stroke=\"#b54708\" stroke-width=\"3\"/><path d=\"M 205 116 A 52 52 0 0 0 262 112\" fill=\"none\" stroke=\"#b54708\" stroke-width=\"3\"/><text x=\"150\" y=\"325\" font-family=\"Arial\" font-size=\"28\" fill=\"#111\">50°</text><text x=\"400\" y=\"325\" font-family=\"Arial\" font-size=\"28\" fill=\"#111\">60°</text><text x=\"222\" y=\"160\" font-family=\"Arial\" font-size=\"30\" font-style=\"italic\" fill=\"#b54708\">x</text><text x=\"55\" y=\"370\" font-family=\"Arial\" font-size=\"26\" fill=\"#111\">A</text><text x=\"525\" y=\"370\" font-family=\"Arial\" font-size=\"26\" fill=\"#111\">B</text><text x=\"222\" y=\"58\" font-family=\"Arial\" font-size=\"26\" fill=\"#111\">C</text></svg>",
+     "alt_text": "مثلث ABC فيه الزاوية A تساوي 50 درجة والزاوية B تساوي 60 درجة والزاوية C مجهولة x.",
+     "caption": "الشكل ليس بمقياس رسم.",
+     "width": 600,
+     "height": 400,
+     "url": null
+    },
+    "options": [
+     {
+      "text": "70°",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "110°",
+      "is_correct": false,
+      "wrong_explanation": "هذا مجموع الزاويتين المعلومتين، لا الزاوية الثالثة."
+     },
+     {
+      "text": "80°",
+      "is_correct": false,
+      "wrong_explanation": "راجع الطرح: 180 - 110."
+     },
+     {
+      "text": "60°",
+      "is_correct": false,
+      "wrong_explanation": "هذه قياس الزاوية B."
+     }
+    ],
+    "correct_answer_explanation": "مجموع زوايا المثلث \\(180^\\circ\\). إذن \\( x = 180 - (50 + 60) = 70^\\circ \\).",
+    "wrong_answers_explanation": null,
+    "tip1": "كم مجموع قياسات زوايا أي مثلث؟",
+    "tip2": "اطرح مجموع الزاويتين المعلومتين من 180."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-20=102-204-3004_0002",
+   "num_id": 10000010,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-20=102-204-3004",
+   "type": "true_false",
+   "style": "simple_statement",
+   "language": "ar",
+   "difficulty": "very_easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "remember"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "حدّد ما إذا كانت العبارة صحيحة أم خاطئة.",
+    "question": "مجموع قياسات زوايا المثلث يساوي \\(180^\\circ\\).",
+    "is_true": true,
+    "correction": null,
+    "correct_answer_explanation": "في أي مثلث مجموع الزوايا الداخلية \\(180^\\circ\\).",
+    "wrong_answers_explanation": "قد يخلط الطالب مع مجموع زوايا الشكل الرباعي \\(360^\\circ\\).",
+    "tip1": "ارسم مثلثًا وقِس زواياه.",
+    "tip2": ""
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-30=103-205-3005_0001",
+   "num_id": 10000011,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-30=103-205-3005",
+   "type": "mcq_single",
+   "style": "calculation",
+   "language": "en",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "Choose the correct answer.",
+    "question": "A car travels 120 km in 2 h. What is its average speed?",
+    "options": [
+     {
+      "text": "60 km/h",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "240 km/h",
+      "is_correct": false,
+      "wrong_explanation": "You multiplied distance by time instead of dividing."
+     },
+     {
+      "text": "118 km/h",
+      "is_correct": false,
+      "wrong_explanation": "You subtracted time from distance."
+     },
+     {
+      "text": "0.017 km/h",
+      "is_correct": false,
+      "wrong_explanation": "You divided time by distance."
+     }
+    ],
+    "correct_answer_explanation": "Average speed = distance ÷ time. \\( v = \\frac{120\\text{ km}}{2\\text{ h}} = 60\\text{ km/h} \\).",
+    "wrong_answers_explanation": null,
+    "tip1": "Speed tells you how far you go in one hour.",
+    "tip2": "Divide the distance by the time."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-30=103-205-3005_0002",
+   "num_id": 10000012,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-30=103-205-3005",
+   "type": "fill_blank",
+   "style": "term_from_definition",
+   "language": "en",
+   "difficulty": "very_easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "remember"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "Fill in the blank.",
+    "question": "Average speed is the total distance travelled divided by the total {{1}} taken.",
+    "blanks": [
+     {
+      "number": 1,
+      "accepted_answers": [
+       "time"
+      ],
+      "hint": null
+     }
+    ],
+    "correct_answer_explanation": "\\( v = \\frac{d}{t} \\): distance divided by time.",
+    "wrong_answers_explanation": "Some students write \"distance\" twice.",
+    "tip1": "It is measured in seconds or hours.",
+    "tip2": "Think of the unit km/h."
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-30=103-206-3006_0001",
+   "num_id": 10000013,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-30=103-206-3006",
+   "type": "mcq_single",
+   "style": "calculation",
+   "language": "ar",
+   "difficulty": "medium",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "apply"
+   },
+   "has_math": true,
+   "content": {
+    "question_header": "اختر الإجابة الصحيحة.",
+    "question": "قطعت سيارة مسافة 120 km في زمن 2 h. ما سرعتها المتوسطة بوحدة m/s تقريبًا؟",
+    "options": [
+     {
+      "text": "16.7 m/s",
+      "is_correct": true,
+      "wrong_explanation": ""
+     },
+     {
+      "text": "60 m/s",
+      "is_correct": false,
+      "wrong_explanation": "هذه السرعة بوحدة km/h، ولم تحوّلها."
+     },
+     {
+      "text": "33.3 m/s",
+      "is_correct": false,
+      "wrong_explanation": "قسمت على 1.8 بدلًا من 3.6."
+     },
+     {
+      "text": "216 m/s",
+      "is_correct": false,
+      "wrong_explanation": "ضربت في 3.6 بدلًا من القسمة."
+     }
+    ],
+    "correct_answer_explanation": "السرعة \\( v = \\frac{120}{2} = 60 \\) km/h. للتحويل نقسم على 3.6: \\( 60 \\div 3.6 \\approx 16.7 \\) m/s.",
+    "wrong_answers_explanation": null,
+    "tip1": "احسب السرعة بوحدة km/h أولًا.",
+    "tip2": "1 m/s = 3.6 km/h"
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  },
+  {
+   "id": "900-1-7-30=103-206-3006_0002",
+   "num_id": 10000014,
+   "version": 1,
+   "status": "active",
+   "lo_path_id": "900-1-7-30=103-206-3006",
+   "type": "true_false",
+   "style": "fact_or_opinion",
+   "language": "ar",
+   "difficulty": "easy",
+   "cognitive": {
+    "framework": "bloom_revised",
+    "level": "evaluate"
+   },
+   "has_math": false,
+   "content": {
+    "question_header": "هل العبارة حقيقة أم رأي؟",
+    "question": "السفر بالقطار أمتع من السفر بالسيارة.",
+    "is_true": false,
+    "correction": null,
+    "correct_answer_explanation": "هذه العبارة رأي، لأنها تعبّر عن تفضيل شخصي لا يمكن قياسه.",
+    "wrong_answers_explanation": null,
+    "tip1": "هل يمكن قياس «المتعة» بأداة؟",
+    "tip2": ""
+   },
+   "published_at": "2026-11-20T09:00:00Z",
+   "updated_at": "2026-11-20T09:00:00Z"
+  }
+ ]
+}

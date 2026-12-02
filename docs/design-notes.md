@@ -1,0 +1,73 @@
+# Questions_Viewer_Sample design notes
+
+## 1. Purpose (user, 2026-12-02)
+
+- A viewer for the questions published in **Online_Bank**, read through its API.
+- It shows every question detail that **Q_Reviewer** handles (types, math, chemistry, figures,
+  Arabic/Latin text order, blanks, explanations, tips, difficulty and cognitive level).
+- It recommends the student UX for hints, explanations, answering and tries
+  (→ `docs/ux-recommendations.md`).
+- It previews the question on different device screens, and the question screen is responsive.
+- **Audience: developers of the production apps.** The sample shows how to read the API and show a
+  question correctly; its question code is meant to be copied.
+- Only this repo is changed. Q_Bank, Q_Reviewer and Online_Bank are read-only references.
+
+## 2. Decisions (Claude, 2026-12-02; the user asked to go ahead without more questions)
+
+### 2.1 A small server holds the key
+Online_Bank's API reference: the key must never reach a browser, and CORS is closed. So the
+browser calls this app's `/api/<path>`, and `viewer/source.py` forwards the call with `X-API-Key`
+(and the Cloudflare Access service token when set). The paths and parameters are Online_Bank's
+own (`/api/questions?node=...` = `/api/v1/questions?node=...`), so the browser code is what an app's
+backend-for-frontend would use. Only the read endpoints the viewer needs are forwarded
+(`cco/*`, `questions`, `questions/{id}`, `stats`); unknown query parameters are dropped. Redirects
+are never followed: a Cloudflare Access refusal (302 / HTML 401/403) becomes a clear
+`upstream_auth` error. ETag / `If-None-Match` pass through, so 304 answers work.
+
+Stack: Python + Flask (like Q_Reviewer), `requests`, Jinja for the two page shells, vanilla JS. No
+build step.
+
+### 2.2 Demo mode
+Without `OB_URL` the app serves `demo/bank.json` (15 questions, every type and the hard cases: math,
+`\ce{}`, an SVG figure, blanks inside an equation, Arabic units, English) through `Demo`, which
+answers the same paths with the same filters, paging and errors (422 for unknown values, 404).
+Anyone can try the viewer, and the tests don't need a server.
+
+### 2.3 The question display runs in the browser, in plain JS
+Q_Reviewer renders on the server (Python/Jinja). App developers mostly work in JS / web views, so
+its rules are **ported to `static/js/qrender.js`** (`render.py` + the `bidi`, `blanks`, `steps`,
+`accepted`, `svg_src` filters), with Q_Reviewer's test cases ported to `tests/js/qrender.test.cjs`
+(same inputs, same HTML). Three files make the component, with no framework:
+
+| File | Role | DOM? |
+|---|---|---|
+| `qrender.js` | text → safe HTML (escaping, LTR runs, blanks, steps, accepted answers, figure data URL), KaTeX call | no (only `renderMath`) |
+| `qcheck.js` | answer checking, loose matching, tries, hints, outcome | no |
+| `qview.js` | the screen: practice and answer-key modes, events | yes |
+
+When Q_Reviewer's display rules change, port the change and its test cases again.
+
+### 2.4 Figures
+The API recommends the figure's `url`. It may be blocked by Cloudflare Access, so the `<img>` falls
+back to the record's `svg` as a `data:` URL (as in Q_Reviewer). Never inserted as HTML.
+
+### 2.5 Device preview
+The workbench loads `/view?id=...` in an iframe of the device's CSS size (small phone 360×740,
+phone 390×844, tablet 820×1180, laptop 1366×768, desktop 1920×1080, or "fill"), scaled down with
+`transform` to fit. The page inside still sees the real width, so its media queries behave as on
+the device. Rotate swaps width and height. On a real phone the workbench drops the frame and the
+preview fills the screen. The question page reports student events and Previous/Next to the
+workbench with `postMessage` (same origin only); the workbench lists the events.
+
+### 2.6 Student UX
+See `docs/ux-recommendations.md`. Main calls: explicit Check; tries limited by type (true/false 1,
+single choice ≤ options − 1); feedback that teaches without revealing (wrong option crossed out with
+its explanation; counts only for multiple choice; per-blank marks); hints on demand in order,
+suggested after a wrong try; "Show answer" only after a first wrong try; the feedback in the sticky
+bottom bar on phones; a full solution at the end.
+
+### 2.7 Languages
+UI strings in `static/i18n/{ar,en}.json` (Arabic by default; `?lang=en` switches and is remembered in
+a cookie). Type and level names come from `viewer/registry/*.json` (copied from Online_Bank), style
+and difficulty names from Q_Reviewer's wording. The question's direction follows its own
+`language`, independent of the UI language.

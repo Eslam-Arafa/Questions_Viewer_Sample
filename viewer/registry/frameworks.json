@@ -1,0 +1,41 @@
+{
+  "bloom_revised": {
+    "label": {"en": "Bloom's taxonomy (revised)", "ar": "تصنيف بلوم المعدّل"},
+    "levels": {
+      "remember": {"label": {"en": "Remember", "ar": "التذكر"}, "description": "Recall facts, terms and basic concepts.", "verbs": ["define", "list", "name", "identify", "recall"]},
+      "understand": {"label": {"en": "Understand", "ar": "الفهم"}, "description": "Explain ideas or concepts in one's own words.", "verbs": ["explain", "describe", "summarize", "classify", "compare"]},
+      "apply": {"label": {"en": "Apply", "ar": "التطبيق"}, "description": "Use knowledge or a procedure in a new, concrete situation.", "verbs": ["use", "solve", "calculate", "demonstrate", "apply"]},
+      "analyze": {"label": {"en": "Analyze", "ar": "التحليل"}, "description": "Break information into parts and find relationships, causes or patterns.", "verbs": ["analyze", "differentiate", "infer", "organize", "examine"]},
+      "evaluate": {"label": {"en": "Evaluate", "ar": "التقويم"}, "description": "Justify a decision or judgement using criteria and evidence.", "verbs": ["judge", "justify", "critique", "assess", "defend"]},
+      "create": {"label": {"en": "Create", "ar": "الإبداع"}, "description": "Combine elements into a new, original product, plan or idea.", "verbs": ["design", "propose", "construct", "plan", "formulate"]}
+    }
+  },
+  "webb_dok": {
+    "label": {"en": "Webb's Depth of Knowledge", "ar": "مستويات عمق المعرفة لويب"},
+    "levels": {
+      "recall": {"label": {"en": "Recall and reproduction", "ar": "التذكر وإعادة الإنتاج"}, "description": "Recall a fact, definition or simple procedure.", "verbs": ["recall", "identify", "list", "label", "calculate"]},
+      "skill_concept": {"label": {"en": "Skills and concepts", "ar": "المهارات والمفاهيم"}, "description": "Use information or conceptual knowledge with some decision about how to approach the task.", "verbs": ["classify", "organize", "estimate", "compare", "interpret"]},
+      "strategic_thinking": {"label": {"en": "Strategic thinking", "ar": "التفكير الاستراتيجي"}, "description": "Reason, plan and use evidence; more than one possible approach.", "verbs": ["justify", "assess", "investigate", "draw conclusions", "formulate"]},
+      "extended_thinking": {"label": {"en": "Extended thinking", "ar": "التفكير الممتد"}, "description": "Complex reasoning connecting ideas across content areas, usually over an extended task.", "verbs": ["synthesize", "design", "critique", "connect", "prove"]}
+    }
+  },
+  "solo": {
+    "label": {"en": "SOLO taxonomy", "ar": "تصنيف سولو"},
+    "levels": {
+      "prestructural": {"label": {"en": "Prestructural", "ar": "ما قبل البنائي"}, "description": "The student misses the point; tests recognising that a response is irrelevant or incorrect.", "verbs": ["identify", "recognize"]},
+      "unistructural": {"label": {"en": "Unistructural", "ar": "أحادي البنية"}, "description": "One relevant aspect is used.", "verbs": ["name", "define", "identify", "recall"]},
+      "multistructural": {"label": {"en": "Multistructural", "ar": "متعدد البنى"}, "description": "Several relevant aspects are used, but independently.", "verbs": ["list", "describe", "combine", "outline"]},
+      "relational": {"label": {"en": "Relational", "ar": "العلائقي"}, "description": "Aspects are integrated into a coherent whole.", "verbs": ["explain", "relate", "compare", "analyze", "apply"]},
+      "extended_abstract": {"label": {"en": "Extended abstract", "ar": "المجرد الممتد"}, "description": "The integrated whole is generalised or transferred to a new domain.", "verbs": ["generalize", "hypothesize", "theorize", "create", "reflect"]}
+    }
+  },
+  "marzano": {
+    "label": {"en": "Marzano's taxonomy", "ar": "تصنيف مارزانو"},
+    "levels": {
+      "retrieval": {"label": {"en": "Retrieval", "ar": "الاسترجاع"}, "description": "Recognise, recall or execute known information or procedures.", "verbs": ["recognize", "recall", "execute", "list"]},
+      "comprehension": {"label": {"en": "Comprehension", "ar": "الاستيعاب"}, "description": "Identify the critical features of knowledge and represent it.", "verbs": ["integrate", "symbolize", "summarize", "represent"]},
+      "analysis": {"label": {"en": "Analysis", "ar": "التحليل"}, "description": "Match, classify, analyse errors, generalise and specify.", "verbs": ["classify", "match", "analyze errors", "generalize", "specify"]},
+      "knowledge_utilization": {"label": {"en": "Knowledge utilization", "ar": "توظيف المعرفة"}, "description": "Use knowledge to make decisions, solve problems, experiment or investigate.", "verbs": ["decide", "solve", "experiment", "investigate"]}
+    }
+  }
+}

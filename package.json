@@ -1,0 +1,6 @@
+{
+  "name": "questions-viewer-sample",
+  "private": true,
+  "description": "JavaScript tests for the question components (no dependencies, Node 20+).",
+  "scripts": { "test": "node --test tests/js/*.test.cjs" }
+}

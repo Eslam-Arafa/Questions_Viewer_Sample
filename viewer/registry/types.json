@@ -1,0 +1,169 @@
+{
+  "difficulties": ["very_easy", "easy", "medium", "hard", "very_hard"],
+  "types": {
+    "mcq_single": {
+      "phase": 1,
+      "status": "active",
+      "label": {"en": "Multiple choice (single answer)", "ar": "اختيار من متعدد (إجابة واحدة)"},
+      "options": {
+        "num_options": {"type": "integer", "min": 3, "max": 6, "default": 4}
+      },
+      "styles": {
+        "direct_question": "active",
+        "incomplete_statement": "active",
+        "best_answer": "active",
+        "negative_stem": "active",
+        "scenario_based": "active",
+        "cause_effect": "active",
+        "term_identification": "active",
+        "example_identification": "active",
+        "calculation": "active",
+        "data_interpretation": "active",
+        "assertion_reason": "planned",
+        "odd_one_out": "active",
+        "svg_figure": "active",
+        "ai_picture": "planned"
+      }
+    },
+    "mcq_multiple": {
+      "phase": 1,
+      "status": "active",
+      "label": {"en": "Multiple choice (multiple answers)", "ar": "اختيار من متعدد (أكثر من إجابة)"},
+      "options": {
+        "num_options": {"type": "integer", "min": 4, "max": 8, "default": 4},
+        "num_correct": {"type": "integer", "min": 2, "max": 7, "default": 2, "used_by_styles": ["select_exactly_n"]}
+      },
+      "styles": {
+        "select_all_that_apply": "active",
+        "select_exactly_n": "active",
+        "negative_select": "active",
+        "scenario_based": "active"
+      }
+    },
+    "true_false": {
+      "phase": 1,
+      "status": "active",
+      "label": {"en": "True / False", "ar": "صواب / خطأ"},
+      "options": {
+        "include_correction": {"type": "boolean", "default": true}
+      },
+      "styles": {
+        "simple_statement": "active",
+        "cause_effect_statement": "active",
+        "multiple_true_false": "planned",
+        "fact_or_opinion": "disabled"
+      }
+    },
+    "fill_blank": {
+      "phase": 1,
+      "status": "active",
+      "label": {"en": "Fill in the blank", "ar": "أكمل الفراغ"},
+      "options": {},
+      "styles": {
+        "single_blank": "active",
+        "multiple_blanks": "active",
+        "word_bank": "planned",
+        "dropdown_per_blank": "planned",
+        "first_letter_hint": "active",
+        "term_from_definition": "active"
+      }
+    },
+    "short_answer": {
+      "phase": 1,
+      "status": "disabled",
+      "label": {"en": "Short answer", "ar": "إجابة قصيرة"},
+      "options": {},
+      "styles": {
+        "one_word_recall": "active",
+        "definition": "active",
+        "explain_why": "active",
+        "give_example": "active",
+        "list_items": "active",
+        "brief_comparison": "active"
+      }
+    },
+    "essay": {
+      "phase": 1,
+      "status": "disabled",
+      "label": {"en": "Essay", "ar": "سؤال مقالي"},
+      "options": {},
+      "styles": {
+        "explain_discuss": "active",
+        "compare_contrast": "active",
+        "argumentative": "active",
+        "problem_solving_case_study": "active",
+        "descriptive": "active",
+        "evaluate_critique": "active"
+      }
+    },
+    "matching": {
+      "phase": 2,
+      "status": "planned",
+      "label": {"en": "Matching", "ar": "توصيل"},
+      "options": {},
+      "styles": {
+        "term_definition": "planned",
+        "cause_effect": "planned",
+        "question_answer": "planned",
+        "unequal_lists_with_distractors": "planned"
+      }
+    },
+    "ordering": {
+      "phase": 2,
+      "status": "planned",
+      "label": {"en": "Ordering", "ar": "ترتيب"},
+      "options": {},
+      "styles": {
+        "chronological": "planned",
+        "process_steps": "planned",
+        "magnitude_ranking": "planned",
+        "sentence_reordering": "planned"
+      }
+    },
+    "numeric": {
+      "phase": 2,
+      "status": "planned",
+      "label": {"en": "Numeric answer", "ar": "إجابة عددية"},
+      "options": {},
+      "styles": {
+        "direct_calculation": "planned",
+        "word_problem": "planned",
+        "unit_conversion": "planned",
+        "estimation": "planned"
+      }
+    },
+    "classification": {
+      "phase": 2,
+      "status": "planned",
+      "label": {"en": "Classification", "ar": "تصنيف"},
+      "options": {},
+      "styles": {
+        "two_categories": "planned",
+        "multiple_categories": "planned"
+      }
+    },
+    "passage_group": {
+      "phase": 3,
+      "status": "planned",
+      "label": {"en": "Passage / case-based group", "ar": "أسئلة على نص أو حالة"},
+      "options": {},
+      "styles": {
+        "reading_comprehension": "planned",
+        "case_study": "planned",
+        "data_set_table": "planned",
+        "experiment_description": "planned"
+      }
+    },
+    "image_based": {
+      "phase": 3,
+      "status": "planned",
+      "label": {"en": "Image / diagram", "ar": "صورة أو رسم"},
+      "options": {},
+      "styles": {
+        "diagram_labelling": "planned",
+        "hotspot": "planned",
+        "map_identification": "planned"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+  {% include "_head.html" %}
+  <title>{{ t['app.title'] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/view.css') }}">
+  <script defer src="{{ url_for('static', filename='js/view.js') }}"></script>
+</head>
+<body class="view-page">
+  <nav class="view-nav" id="view-nav" hidden>
+    <button type="button" class="btn nav-btn" data-dir="-1" aria-label="{{ t['q.prev'] }}"><span class="flip">→</span><span class="nav-label">{{ t['q.prev'] }}</span></button>
+    <span class="view-pos" id="view-pos"></span>
+    <button type="button" class="btn nav-btn" data-dir="1" aria-label="{{ t['q.next'] }}"><span class="nav-label">{{ t['q.next'] }}</span><span class="flip">←</span></button>
+  </nav>
+  <main class="view-main" id="view"><p class="view-status">{{ t['meta.loading'] }}</p></main>
+</body>
+</html>
