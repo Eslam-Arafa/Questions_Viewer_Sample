@@ -1,5 +1,6 @@
 // view.html: load one question from this app's /api (never Online_Bank directly) and show it.
-// URL: /view?id=<id or num_id>&mode=practice|review&tries=2&shuffle=0&meta=1[&pos=3&total=12]
+// URL: /view?id=<id or num_id>&mode=practice|review&tries=auto|1|2|3&shuffle=0&meta=1[&pos=3&total=12]
+// tries=auto (the default): one try per hint, plus the first (the hint ladder, qcheck.js).
 // Inside the workbench (an iframe) it reports student events and Previous / Next to the parent
 // with postMessage: {source: "qv", name, detail}. A real app would send them to its analytics.
 "use strict";
@@ -48,7 +49,7 @@
     if (!resp.ok) return status(t("error.load", { error: (body.error && body.error.message) || resp.status }), true);
     QView.mount(main, body.data, {
       mode: params.get("mode") === "review" ? "review" : "practice",
-      tries: Number(params.get("tries")) || 2,
+      tries: Number(params.get("tries")) || undefined,
       shuffle: params.get("shuffle") === "1",
       showMeta: params.get("meta") !== "0",
       t, labels: data.labels,

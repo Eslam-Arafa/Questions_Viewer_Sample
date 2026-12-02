@@ -62,9 +62,20 @@ workbench with `postMessage` (same origin only); the workbench lists the events.
 ### 2.6 Student UX
 See `docs/ux-recommendations.md`. Main calls: explicit Check; tries limited by type (true/false 1,
 single choice ≤ options − 1); feedback that teaches without revealing (wrong option crossed out with
-its explanation; counts only for multiple choice; per-blank marks); hints on demand in order,
-suggested after a wrong try; "Show answer" only after a first wrong try; the feedback in the sticky
-bottom bar on phones; a full solution at the end.
+its explanation; counts only for multiple choice; per-blank marks); "Show answer" only after a first
+wrong try; the feedback in the sticky bottom bar on phones; a full solution at the end.
+
+### 2.8 The hint ladder (user request and decision, 2026-12-02)
+The user asked that hints relate to the tries. Recommended and approved ("automatic"):
+- every wrong try unlocks the next tip, **shown automatically** (not just an unlocked button);
+- default tries = number of tips + 1 (the workbench's "Auto"), still capped by type;
+- before it unlocks, the hint button is a locked promise ("🔒 Hint after your first try");
+- one-try questions keep `tip1` on request before answering (nothing could unlock it);
+- `QCheck.score()`: 1 on the first try, evenly less per later try, 0 if not solved.
+Rejected: hints that cost a try (feels like a penalty, hard to explain); hints independent of tries
+(the previous design: hints before the first try make it meaningless).
+The rules live in `qcheck.js` (`submit()` returns the unlocked `hint`; `hintOnRequest()`), the screen
+in `qview.js` (hints between the question and the answers).
 
 ### 2.7 Languages
 UI strings in `static/i18n/{ar,en}.json` (Arabic by default; `?lang=en` switches and is remembered in

@@ -107,6 +107,9 @@ span[dir="ltr"].wrap { white-space: normal; }
 .qv-hints:empty { display: none; }
 .qv-hint { padding: 0.6rem 0.8rem; border-radius: var(--radius-sm); background: var(--warn-50); border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent); animation: qv-in 0.25s ease-out; }
 .qv-hint b { color: var(--label); }
+/* the hint a wrong try just unlocked: a short glow; scrolled into view above the sticky action bar */
+.qv-hint.new { animation: qv-in 0.25s ease-out, qv-glow 1.6s ease-out 0.25s; }
+.qv-hint { scroll-margin-block: 1rem 10rem; }
 .qv-feedback { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.7rem 0.9rem; border-radius: var(--radius-sm); font-weight: 600; animation: qv-in 0.25s ease-out; }
 .qv-feedback p { margin: 0; }
 .qv-feedback p + p { font-weight: 400; font-size: 0.9rem; margin-block-start: 0.2rem; }
@@ -152,15 +155,15 @@ span[dir="ltr"].wrap { white-space: normal; }
 .btn[hidden] { display: none; }
 .btn.small { min-height: 34px; padding: 0.2rem 0.7rem; font-size: 0.85rem; }
 .qv-hint-btn { border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--label); background: var(--warn-50); }
-.qv-hint-btn.pulse { animation: qv-pulse 1.4s ease-in-out 3; }
-.qv-badge { font-size: 0.72rem; font-weight: 500; opacity: 0.8; }
+/* locked: a promise, not a button to press ("Hint after your first try") */
+.qv-hint-btn.locked { opacity: 1; cursor: default; background: var(--surface-2); color: var(--muted); border-style: dashed; border-color: var(--border-strong); font-weight: 500; font-size: 0.85rem; }
 .qv-tries { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
 .qv-tries .dots { display: inline-flex; gap: 3px; }
 .qv-tries .dots i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--primary); }
 .qv-tries .dots i.used { background: var(--border-strong); }
 
 @keyframes qv-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@keyframes qv-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--warn) 25%, transparent); } }
+@keyframes qv-glow { from { box-shadow: 0 0 0 6px color-mix(in srgb, var(--warn) 30%, transparent); } to { box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 /* --- wider screens ----------------------------------------------------------------------- */
@@ -181,5 +184,4 @@ span[dir="ltr"].wrap { white-space: normal; }
 /* narrow phones: tries as dots only (the text stays for screen readers), so Hint and Check share a row */
 @media (max-width: 420px) {
   .qv-tries > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .qv-badge { display: none; }
 }

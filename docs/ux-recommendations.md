@@ -7,24 +7,33 @@ Two views of a question:
 
 | View | For | What shows |
 |---|---|---|
-| **Student** (practice) | the app's learners | the question; hints on request; feedback after each try; the solution at the end |
+| **Student** (practice) | the app's learners | the question; a hint unlocked by each wrong try; feedback after each try; the solution at the end |
 | **Answer key** (review) | teachers, content checks, developers | everything at once, as teachers saw it in Q_Reviewer, plus the raw record |
 
 ## 1. The student's path through one question
 
+The **hint ladder** (user decision, 2026-12-02): hints are tied to the tries. Every wrong try
+unlocks the next hint, shown automatically.
+
 ```
- read ─► (hint 1) ─► (hint 2) ─► answer ─► Check ─┬─ right ─────────────► result + solution
-                                                  └─ wrong ─► feedback ─► try again (or "Show answer")
-                                                               └─ out of tries ─► result + solution
+Try 1  answer alone                    🔒 Hint after your first try
+  ✘    "Not quite. Read hint 1 and try again."   💡 Hint 1 appears
+Try 2  answer with hint 1              🔒 Hint 2 after your next try
+  ✘    "Not quite. Read hint 2 and try again."   💡 Hint 2 appears
+Try 3  last try, with both hints
+  ✘    result + solution                (✔ at any try: result + solution)
 ```
 
 1. **Answer first, check on purpose.** Choosing an option or typing never checks by itself; the
    student presses **Check**. Check stays disabled until the answer is complete (an option chosen,
    every blank filled), so there are no "empty" tries.
-2. **Limited tries** (default 2, set by the app):
+2. **Tries follow the hints.** By default a question gets **one try per hint, plus the first**:
+   3 tries with `tip1` and `tip2`, 2 with one tip, 1 with none. Then the type caps it:
    - **True/false: always 1.** A second try would only leave the other answer.
-   - **Single choice: at most options − 1**, for the same reason (3 options → at most 2 tries).
-   - Multiple choice and fill in the blank: the app's number.
+   - **Single choice: at most options − 1**, for the same reason (3 options → at most 2 tries, so
+     only hint 1 can unlock).
+   - An app may fix the number instead (`tries: 2`); the ladder still applies (a wrong try that
+     leaves another try unlocks the next hint; the last wrong try unlocks nothing).
    - The tries left show as dots beside the hint button, so the student knows the stakes.
 3. **Feedback after a wrong try teaches without giving the answer away:**
    - *Single choice:* the chosen option is crossed out and disabled, and its `wrong_explanation`
@@ -35,10 +44,21 @@ Two views of a question:
    - *Fill in the blank:* each blank is marked right ✔ or wrong ✘. Right blanks are locked; the
      cursor goes to the first wrong one.
    - *True/false:* there is no second try, so the solution follows at once.
-4. **Hints on demand, in order.** The 💡 Hint button shows `tip1`, then `tip2` ("Another hint"), and
-   counts what is left. Hints are never forced. After a wrong try the button pulses gently and the
-   feedback suggests it, because that is when a hint helps most. Empty tips are skipped. Hints never
-   reveal the answer (Online_Bank guarantees this), so they are offered before the first try too.
+4. **Each wrong try unlocks the next hint, shown automatically** (`tip1`, then `tip2`):
+   - **Why tied to tries:** the student first tries alone (the attempt shows what they know);
+     help arrives exactly when they got stuck, and grows with each mistake. Hints opened before
+     trying would make the first try meaningless and the score unfair.
+   - **Why automatic:** after a mistake the student needs the hint now; one tap less, and no
+     student misses it (younger students and phones especially). The feedback says
+     "Read hint n and try again."
+   - **Where:** hints sit **between the question and the answers**, so the student reads the hint
+     and the options right under it. The new hint glows briefly and is scrolled into view above the
+     sticky bar; earlier hints stay visible.
+   - **Before it unlocks** the hint button is a dashed, disabled promise: "🔒 Hint after your first
+     try", then "🔒 Hint 2 after your next try". The student knows help is coming.
+   - **One-try questions** (true/false, two-option single choice) can't unlock anything, so their
+     `tip1` opens **on request** before answering (it costs nothing).
+   - Empty tips are skipped. Hints never reveal the answer (Online_Bank guarantees this).
 5. **"Show answer"** appears only after the first wrong try. It ends the question (outcome `gave_up`).
    Offered earlier, it invites skipping the thinking.
 6. **The end: result + solution.**
@@ -98,11 +118,15 @@ they happen). An app sends them to its analytics or progress tracking:
 
 | Event | When | Useful fields |
 |---|---|---|
-| `hint_shown` | a hint is opened | `hint` (1 or 2) |
+| `hint_shown` | a hint appears | `hint` (1 or 2), `auto` (true: unlocked by a wrong try; false: opened on request) |
 | `answer_checked` | each Check | `try`, `correct`, `answer` |
 | `answer_revealed` | "Show answer" | |
-| `question_finished` | right, out of tries, or revealed | `outcome`: `correct_first_try`, `correct`, `wrong`, `gave_up` |
+| `question_finished` | right, out of tries, or revealed | `outcome`: `correct_first_try`, `correct`, `wrong`, `gave_up`; `score` |
 | `question_retried` | Retry question | |
+
+**Score** (`QCheck.score`, optional for apps): 1 when solved on the first try, then evenly less per
+later try (3 tries: 1, 0.67, 0.33; 2 tries: 1, 0.5), 0 when not solved or revealed. Each later try
+was made with one more hint, so the score also says how much help was needed.
 
 Every event also carries `question_id`, `num_id`, `version`, `type`, `mode`, `hints_used` and
 `ms` (time since the question was shown). Store `id` + `version`: the content may change later.

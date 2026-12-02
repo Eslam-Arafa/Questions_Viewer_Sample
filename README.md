@@ -7,8 +7,9 @@ A reference viewer for the questions in **Online_Bank**, for the developers of a
   (one or several answers), true/false, fill in the blank, LaTeX math and `\ce{}` chemistry (KaTeX),
   SVG figures, Arabic text mixed with units and equations, numbered blanks, explanations step by step,
   tips, difficulty and cognitive level.
-- **Student mode:** answer, Check, limited tries, hints on demand, feedback after each try, then
-  the full solution. **Answer-key mode:** everything at once, plus the raw JSON record.
+- **Student mode:** answer, Check, limited tries; **each wrong try unlocks the next hint** (the hint
+  ladder); feedback after each try, then the full solution.
+  **Answer-key mode:** everything at once, plus the raw JSON record.
 - **Device preview:** small phone, phone, tablet, laptop, desktop or fill, with rotation. The
   question page itself is responsive.
 - Arabic and English interface.
@@ -45,7 +46,7 @@ KaTeX is loaded from the jsDelivr CDN.
 | URL | What |
 |---|---|
 | `/` | The workbench: browse the curriculum, filter, pick a question, preview it on a device, watch the student events. `?node=<path_id>&q=<id>` opens a place directly (the URL follows your clicks, so it can be shared). |
-| `/view?id=<id or num_id>` | One question, as an app screen. Options: `mode=practice\|review`, `tries=1..3`, `shuffle=1`, `meta=0`, `lang=ar\|en`. |
+| `/view?id=<id or num_id>` | One question, as an app screen. Options: `mode=practice\|review`, `tries=auto\|1..3` (auto: one per hint + 1), `shuffle=1`, `meta=0`, `lang=ar\|en`. |
 | `/api/<path>` | Online_Bank's read endpoints (`cco/standards`, `cco/nodes/{path_id}[/children\|/los]`, `questions`, `questions/{id}`, `stats`), forwarded with the key. |
 
 ## Use the question component in your app
@@ -57,7 +58,7 @@ and load KaTeX with its `mhchem` and `auto-render` extensions (see `templates/_h
 const question = (await (await fetch(`/your-backend/questions/${id}`)).json()).data;
 QView.mount(document.getElementById("question"), question, {
   mode: "practice",                 // or "review" (the answer key)
-  tries: 2,
+  tries: undefined,                 // automatic: one try per hint, plus the first
   t: (key, vars) => yourStrings(key, vars),   // keys: static/i18n/en.json
   labels: yourLabels,               // type / level names: see viewer/registry.py labels()
   onEvent: (name, detail) => analytics.track(name, detail),

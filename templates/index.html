@@ -57,7 +57,7 @@
           <button type="button" data-mode="practice">{{ t['mode.practice'] }}</button>
           <button type="button" data-mode="review">{{ t['mode.review'] }}</button>
         </div>
-        <label class="opt">{{ t['opt.tries'] }} <select id="o-tries"><option>1</option><option selected>2</option><option>3</option></select></label>
+        <label class="opt">{{ t['opt.tries'] }} <select id="o-tries"><option value="auto" selected>{{ t['opt.tries_auto'] }}</option><option>1</option><option>2</option><option>3</option></select></label>
         <label class="opt secondary"><input type="checkbox" id="o-shuffle"> {{ t['opt.shuffle'] }}</label>
         <label class="opt secondary"><input type="checkbox" id="o-meta" checked> {{ t['opt.meta'] }}</label>
         <a class="btn icon" id="open-btn" target="_blank" rel="noopener" title="{{ t['stage.open'] }}" aria-label="{{ t['stage.open'] }}">↗</a>

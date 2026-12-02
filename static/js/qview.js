@@ -1,12 +1,13 @@
 /*
  * qview.js — one Online_Bank question on screen, in two modes:
  *
- *   practice  the student answers: choose / type, Check, limited tries, hints on demand,
+ *   practice  the student answers: choose / type, Check, limited tries; each wrong try unlocks a hint,
  *             feedback after each try, then the full solution (docs/ux-recommendations.md)
  *   review    the answer key: everything at once, as teachers saw it in Q_Reviewer
  *
  *   const view = QView.mount(element, question, {
- *     mode: "practice", tries: 2, shuffle: false, showMeta: true,
+ *     mode: "practice", tries: undefined,  // undefined = automatic: one per hint + 1
+ *     shuffle: false, showMeta: true,
  *     t: (key, vars) => text,           // the app's UI strings (static/i18n/*.json)
  *     labels: {...},                    // type / level names (viewer/registry.py)
  *     onEvent: (name, detail) => {},    // answer_checked, hint_shown, answer_revealed, ...
@@ -52,7 +53,7 @@
   }
 
   function mount(host, q, opts) {
-    const o = { mode: "practice", tries: 2, shuffle: false, showMeta: true, onEvent: () => {}, ...opts };
+    const o = { mode: "practice", tries: undefined, shuffle: false, showMeta: true, onEvent: () => {}, ...opts };
     const t = o.t || ((k) => k);
     const labels = o.labels || { types: {}, levels: {}, level_order: {}, difficulties: [] };
     const c = q.content || {};
@@ -201,7 +202,8 @@
         h("div", { dir: qdir, lang: qlang }, answerArea()));
       put(article, 
         o.showMeta ? meta() : "",
-        body, form, hints, solution,
+        // hints sit between the question and the answers: read the hint, then the options right under it
+        body, hints, form, solution,
         // the feedback sits in the sticky action bar: right after "Check" it is in view, under the thumb
         review ? jsonDetails() : h("footer", { class: "qv-actions" }, feedback,
           h("div", { class: "qv-actions-side" }, hintBtn, triesPill),
@@ -218,10 +220,15 @@
     // --- practice flow ----------------------------------------------------------------------
     function refresh() {
       answer = readAnswer();
+      // The hint ladder (qcheck.js): a wrong try unlocks the next hint, shown automatically. Before
+      // that the button is a locked promise; on a one-try question tip1 opens on request.
       const left = C.hintsLeft(session, q);
+      const onRequest = C.hintOnRequest(session, q);
       hintBtn.hidden = session.done || left <= 0;
-      hintBtn.replaceChildren("💡 ", session.hintsShown ? t("q.hint_more") : t("q.hint"),
-        h("span", { class: "qv-badge" }, t("q.hints_left", { n: left })));
+      hintBtn.disabled = !onRequest;
+      hintBtn.classList.toggle("locked", !onRequest);
+      if (onRequest) hintBtn.replaceChildren("💡 ", t("q.hint"));
+      else hintBtn.replaceChildren("🔒 ", session.hintsShown === 0 ? t("q.hint_locked") : t("q.hint_locked_next", { n: session.hintsShown + 1 }));
       checkBtn.hidden = session.done;
       checkBtn.disabled = !C.isComplete(q, answer);
       retryBtn.hidden = !session.done;
@@ -242,14 +249,20 @@
       refresh();
     }
 
+    function addHint(tip, n, auto) {
+      hints.querySelectorAll(".qv-hint.new").forEach((x) => x.classList.remove("new"));
+      const el = h("div", { class: "qv-hint new", dir: qdir, lang: qlang },
+        h("b", {}, "💡 ", t("q.hint_n", { n }), " "), h("span", { html: R.text(tip) }));
+      hints.append(el);
+      R.renderMath(el);
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      emit("hint_shown", { hint: n, auto });
+    }
+
     hintBtn.addEventListener("click", () => {
       const tip = C.nextHint(session, q);
       if (tip === null) return;
-      hints.append(h("div", { class: "qv-hint", dir: qdir, lang: qlang },
-        h("b", {}, t("q.hint_n", { n: session.hintsShown }), " "), h("span", { html: R.text(tip) })));
-      hintBtn.classList.remove("pulse");
-      R.renderMath(hints.lastElementChild);
-      emit("hint_shown", { hint: session.hintsShown });
+      addHint(tip, session.hintsShown, false);
       refresh();
     });
 
@@ -259,7 +272,10 @@
       const result = C.submit(session, q, readAnswer());
       emit("answer_checked", { correct: result.correct, answer: readAnswer() });
       if (session.done) finish();
-      else showTryFeedback(result);
+      else {
+        showTryFeedback(result);
+        if (result.hint) addHint(result.hint, result.hintNumber, true);
+      }
       refresh();
     });
 
@@ -271,8 +287,7 @@
     }
 
     function showTryFeedback(r) {
-      const suggest = C.hintsLeft(session, q) > 0 ? t("fb.hint_suggest") : null;
-      if (C.hintsLeft(session, q) > 0) hintBtn.classList.add("pulse");
+      const suggest = r.hint ? t("fb.read_hint", { n: r.hintNumber }) : null;
       if (q.type === "mcq_single") {
         // the chosen option is ruled out, with its explanation: the student learns from the mistake
         const x = choiceEls.find((e) => e.value === r.chosen);
@@ -281,7 +296,7 @@
         x.input.disabled = true;
         x.li.querySelector(".qv-mark").textContent = "✘";
         if (r.wrongExplanation) showWhy(x, r.wrongExplanation);
-        say("bad", [t("fb.wrong_retry"), suggest]);
+        say("bad", [r.hint ? `${t("fb.not_quite")} ${suggest}` : t("fb.wrong_retry")]);
       } else if (q.type === "mcq_multiple") {
         // how many are right, not which: telling which would give the answer away
         say("bad", [`${t("fb.multi_progress", { right: r.rightPicked, needed: r.needed })} ${r.wrongPicked ? t("fb.multi_wrong", { wrong: r.wrongPicked }) : t("fb.multi_missing")}`, suggest]);
@@ -336,7 +351,7 @@
       const kind = outcome.startsWith("correct") ? "ok" : outcome === "gave_up" ? "info" : "bad";
       const key = { correct_first_try: "fb.correct_first", correct: "fb.correct", gave_up: "fb.gave_up" }[outcome] || "fb.wrong_final";
       say(kind, [t(key)], toSolution);
-      emit("question_finished", { correct: session.correct });
+      emit("question_finished", { correct: session.correct, score: C.score(session) });
     }
 
     function revealAnswer(practice) {

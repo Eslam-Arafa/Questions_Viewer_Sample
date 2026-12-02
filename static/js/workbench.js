@@ -22,7 +22,7 @@
   const saved = (() => { try { return JSON.parse(localStorage.getItem("qv-settings")) || {}; } catch (e) { return {}; } })();
   const state = {
     device: saved.device in DEVICES ? saved.device : "phone", rotated: !!saved.rotated,
-    mode: saved.mode === "review" ? "review" : "practice", tries: saved.tries || 2, shuffle: !!saved.shuffle,
+    mode: saved.mode === "review" ? "review" : "practice", tries: saved.tries || "auto", shuffle: !!saved.shuffle,
     meta: saved.meta !== false, node: null, questions: [], cursor: null, current: -1,
   };
   const save = () => { try { localStorage.setItem("qv-settings", JSON.stringify({ device: state.device, rotated: state.rotated, mode: state.mode, tries: state.tries, shuffle: state.shuffle, meta: state.meta })); } catch (e) { /* private mode */ } };
@@ -201,7 +201,8 @@
     const time = new Date().toLocaleTimeString("en-GB");
     const summary = { try: d.try, correct: d.correct, outcome: d.outcome, hints_used: d.hints_used, ms: d.ms };
     if (d.answer !== undefined) summary.answer = d.answer;
-    if (d.hint !== undefined) summary.hint = d.hint;
+    if (d.hint !== undefined) Object.assign(summary, { hint: d.hint, auto: d.auto });
+    if (d.score !== undefined) summary.score = d.score;
     $("events-log").prepend(el("li", {}, el("time", { textContent: time }), el("b", { textContent: msg.name }),
       el("code", { textContent: JSON.stringify(summary) })));
     $("events-count").textContent = $("events-log").children.length;
@@ -215,7 +216,7 @@
   $("o-tries").value = String(state.tries);
   $("o-shuffle").checked = state.shuffle;
   $("o-meta").checked = state.meta;
-  $("o-tries").addEventListener("change", (e) => { state.tries = Number(e.target.value); save(); loadFrame(); });
+  $("o-tries").addEventListener("change", (e) => { state.tries = e.target.value === "auto" ? "auto" : Number(e.target.value); save(); loadFrame(); });
   $("o-shuffle").addEventListener("change", (e) => { state.shuffle = e.target.checked; save(); loadFrame(); });
   $("o-meta").addEventListener("change", (e) => { state.meta = e.target.checked; save(); loadFrame(); });
   $("f-type").addEventListener("change", () => state.node && loadQuestions(true));
