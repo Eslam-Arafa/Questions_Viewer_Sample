@@ -80,6 +80,13 @@ select { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.4rem; min-height:
 }
 .opt { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; white-space: nowrap; }
 .opt select { min-height: 32px; padding-block: 0.1rem; }
+/* rotate: a phone with a turning arrow and the current orientation in words */
+.rotate-btn { gap: 0.4rem; min-height: 38px; padding: 0.2rem 0.75rem 0.2rem 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--text-2); }
+.rotate-ico { flex: none; width: 26px; height: 26px; color: var(--primary); }
+.rot-device { transform-box: fill-box; transform-origin: center; transition: transform 0.3s ease; }
+.rotate-btn.is-landscape .rot-device { transform: rotate(90deg) translate(1px, -2px); }
+.rotate-btn.is-landscape { border-color: var(--primary); background: var(--primary-50); color: var(--primary-600); }
+.rotate-btn:disabled .rotate-ico { color: var(--muted); }
 .events-btn { position: relative; }
 .events-btn .count { position: absolute; top: -6px; inset-inline-end: -6px; min-width: 1.2rem; padding: 0 0.3rem; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.68rem; line-height: 1.2rem; }
 .events-btn .count:empty, .events-btn .count[data-n="0"] { display: none; }
@@ -128,7 +135,7 @@ select { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.4rem; min-height:
 /* --- the workbench itself is responsive too ------------------------------------------------- */
 /* the toolbar stays one row: device names give way to icons when the stage is narrower */
 @container (max-width: 1180px) { .segmented.devices .lbl { display: none; } .segmented.devices button { padding-inline: 0.55rem; } }
-@container (max-width: 640px) { .zooms, .device-caption { display: none; } }
+@container (max-width: 640px) { .zooms, .device-caption, .rotate-lbl { display: none; } }
 @media (max-width: 1100px) { .subtitle { display: none; } }
 @media (max-width: 900px) {
   .wb, .sidebar-hidden .wb { grid-template-columns: 1fr; }

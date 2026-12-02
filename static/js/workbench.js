@@ -173,8 +173,13 @@
     document.querySelectorAll("#devices button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.device === state.device)));
     document.querySelectorAll("#modes button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
     document.querySelectorAll("#zooms button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.zoom === state.zoom)));
+    // the button names the current orientation; its tooltip says what a click does
+    const landscape = state.rotated && d.kind !== "fit";
     $("rotate-btn").disabled = d.kind === "fit";
-    $("rotate-btn").setAttribute("aria-pressed", String(state.rotated && d.kind !== "fit"));
+    $("rotate-btn").classList.toggle("is-landscape", landscape);
+    $("rotate-lbl").textContent = t(landscape ? "stage.landscape" : "stage.portrait");
+    $("rotate-btn").title = t(landscape ? "stage.rotate_to_portrait" : "stage.rotate_to_landscape");
+    $("rotate-btn").setAttribute("aria-label", `${t("stage.rotate")}: ${$("rotate-lbl").textContent}`);
     document.querySelectorAll("#zooms button").forEach((b) => { b.disabled = d.kind === "fit"; });
     if (d.kind === "fit") {
       device.style.width = device.style.height = "";

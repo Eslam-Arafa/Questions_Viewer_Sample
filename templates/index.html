@@ -51,7 +51,14 @@
           <button type="button" data-device="{{ key }}" title="{{ t['device.' ~ key] }}" aria-label="{{ t['device.' ~ key] }}"><span class="ico" aria-hidden="true">{{ icon }}</span><span class="lbl">{{ t['device.' ~ key] }}</span></button>
           {% endfor %}
         </div>
-        <button type="button" class="btn icon" id="rotate-btn" title="{{ t['stage.rotate'] }}" aria-label="{{ t['stage.rotate'] }}">⟳</button>
+        <!-- a phone with a turning arrow; the phone lies down in landscape, the word says which -->
+        <button type="button" class="btn rotate-btn" id="rotate-btn" title="{{ t['stage.rotate'] }}">
+          <svg class="rotate-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="rot-device"><rect x="4" y="8" width="9" height="14" rx="2"/><line x1="7.5" y1="19" x2="9.5" y2="19"/></g>
+            <path d="M12.5 2.5a8.5 8.5 0 0 1 9 9"/><path d="M19.2 9.6 21.5 11.5 23.4 9.2"/>
+          </svg>
+          <span class="rotate-lbl" id="rotate-lbl"></span>
+        </button>
         <div class="segmented zooms" id="zooms" role="group" aria-label="{{ t['stage.zoom'] }}">
           <button type="button" data-zoom="fit">{{ t['stage.zoom_fit'] }}</button>
           <button type="button" data-zoom="actual">{{ t['stage.zoom_actual'] }}</button>
