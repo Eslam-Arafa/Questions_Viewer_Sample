@@ -8,7 +8,7 @@
 </head>
 <body class="wb-page">
   <header class="topbar">
-    <button type="button" class="btn icon menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="{{ t['nav.open_menu'] }}">☰</button>
+    <button type="button" class="btn icon menu-btn" id="menu-btn" aria-controls="sidebar" aria-expanded="true" title="{{ t['stage.sidebar'] }}" aria-label="{{ t['stage.sidebar'] }}">☰</button>
     <div class="brand">
       <h1>{{ t['app.title'] }}</h1>
       <p class="subtitle">{{ t['app.subtitle'] }}</p>
@@ -16,10 +16,10 @@
     <span class="source-badge {{ data.source }}" {% if data.source == 'demo' %}title="{{ t['source.demo_note'] }}"{% endif %}>{{ t['source.' ~ data.source] }}</span>
     <a class="btn lang-btn" href="?lang={{ t['lang.other'] }}" lang="{{ t['lang.other'] }}">{{ t['lang.switch'] }}</a>
   </header>
-  {% if data.source == 'demo' %}<p class="demo-note">{{ t['source.demo_note'] }}</p>{% endif %}
 
   <div class="wb">
     <aside class="sidebar" id="sidebar">
+      {% if data.source == 'demo' %}<p class="demo-note">{{ t['source.demo_note'] }}</p>{% endif %}
       <section class="panel browse">
         <div class="panel-head"><h2>{{ t['nav.browse'] }}</h2>
           <button type="button" class="btn icon close-btn" id="close-btn" aria-label="{{ t['nav.close'] }}">✕</button></div>
@@ -43,34 +43,54 @@
     </aside>
     <div class="scrim" id="scrim" hidden></div>
 
-    <main class="stage-wrap">
+    <main class="stage-wrap" id="stage-wrap">
+      <!-- one row: what to preview on (left), how to preview (right) -->
       <div class="toolbar" role="toolbar">
         <div class="segmented devices" id="devices" role="group" aria-label="{{ t['stage.device'] }}">
-          {% for key, icon in [('phone_s','📱'),('phone','📱'),('tablet','▯'),('laptop','💻'),('desktop','🖥'),('fit','⤢')] %}
-          <button type="button" data-device="{{ key }}" title="{{ t['device.' ~ key] }}"><span aria-hidden="true">{{ icon }}</span><span class="lbl">{{ t['device.' ~ key] }}</span></button>
+          {% for key, icon in [('phone_s','📱'),('phone','📱'),('tablet','📟'),('laptop','💻'),('desktop','🖥️'),('fit','⤢')] %}
+          <button type="button" data-device="{{ key }}" title="{{ t['device.' ~ key] }}" aria-label="{{ t['device.' ~ key] }}"><span class="ico" aria-hidden="true">{{ icon }}</span><span class="lbl">{{ t['device.' ~ key] }}</span></button>
           {% endfor %}
         </div>
         <button type="button" class="btn icon" id="rotate-btn" title="{{ t['stage.rotate'] }}" aria-label="{{ t['stage.rotate'] }}">⟳</button>
-        <span class="muted small" id="device-size" dir="ltr"></span>
+        <div class="segmented zooms" id="zooms" role="group" aria-label="{{ t['stage.zoom'] }}">
+          <button type="button" data-zoom="fit">{{ t['stage.zoom_fit'] }}</button>
+          <button type="button" data-zoom="actual">{{ t['stage.zoom_actual'] }}</button>
+        </div>
+        <span class="device-caption" id="device-caption" aria-live="polite"></span>
         <span class="toolbar-gap"></span>
         <div class="segmented" id="modes" role="group" aria-label="{{ t['mode.label'] }}">
           <button type="button" data-mode="practice">{{ t['mode.practice'] }}</button>
           <button type="button" data-mode="review">{{ t['mode.review'] }}</button>
         </div>
-        <label class="opt">{{ t['opt.tries'] }} <select id="o-tries"><option value="auto" selected>{{ t['opt.tries_auto'] }}</option><option>1</option><option>2</option><option>3</option></select></label>
-        <label class="opt secondary"><input type="checkbox" id="o-shuffle"> {{ t['opt.shuffle'] }}</label>
-        <label class="opt secondary"><input type="checkbox" id="o-meta" checked> {{ t['opt.meta'] }}</label>
+        <details class="settings" id="settings">
+          <summary class="btn icon" title="{{ t['stage.settings'] }}" aria-label="{{ t['stage.settings'] }}">⚙</summary>
+          <div class="settings-pop">
+            <label class="opt">{{ t['opt.tries'] }} <select id="o-tries"><option value="auto" selected>{{ t['opt.tries_auto'] }}</option><option>1</option><option>2</option><option>3</option></select></label>
+            <label class="opt"><input type="checkbox" id="o-shuffle"> {{ t['opt.shuffle'] }}</label>
+            <label class="opt"><input type="checkbox" id="o-meta" checked> {{ t['opt.meta'] }}</label>
+          </div>
+        </details>
+        <button type="button" class="btn icon events-btn" id="events-btn" aria-controls="events-panel" aria-expanded="false" title="{{ t['events.title'] }}" aria-label="{{ t['events.title'] }}">📋<b class="count" id="events-count">0</b></button>
         <a class="btn icon" id="open-btn" target="_blank" rel="noopener" title="{{ t['stage.open'] }}" aria-label="{{ t['stage.open'] }}">↗</a>
+        <button type="button" class="btn icon" id="focus-btn" aria-pressed="false" title="{{ t['stage.focus'] }}" aria-label="{{ t['stage.focus'] }}">⛶</button>
       </div>
+
       <div class="stage" id="stage">
-        <div class="device" id="device" hidden><iframe id="frame" title="{{ t['app.title'] }}"></iframe></div>
-        <p class="stage-empty" id="stage-empty">{{ t['stage.empty'] }}</p>
+        <div class="stage-main" id="stage-main">
+          <div class="device-wrap" id="device-wrap" hidden>
+            <div class="device" id="device"><iframe id="frame" title="{{ t['app.title'] }}"></iframe></div>
+          </div>
+          <p class="stage-empty" id="stage-empty"><span aria-hidden="true">📱</span>{{ t['stage.empty'] }}</p>
+        </div>
+        <aside class="events-panel" id="events-panel" hidden>
+          <div class="events-head">
+            <div><h2>{{ t['events.title'] }}</h2><p class="muted small">{{ t['events.hint'] }}</p></div>
+            <button type="button" class="btn small" id="events-clear">{{ t['events.clear'] }}</button>
+            <button type="button" class="btn icon" id="events-close" aria-label="{{ t['nav.close'] }}">✕</button>
+          </div>
+          <ol class="events-log" id="events-log" dir="ltr"></ol>
+        </aside>
       </div>
-      <details class="events" id="events">
-        <summary>{{ t['events.title'] }} <span class="muted small">— {{ t['events.hint'] }}</span> <b id="events-count">0</b></summary>
-        <button type="button" class="btn small" id="events-clear">{{ t['events.clear'] }}</button>
-        <ol class="events-log" id="events-log" dir="ltr"></ol>
-      </details>
     </main>
   </div>
 </body>

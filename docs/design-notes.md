@@ -54,7 +54,7 @@ back to the record's `svg` as a `data:` URL (as in Q_Reviewer). Never inserted a
 ### 2.5 Device preview
 The workbench loads `/view?id=...` in an iframe of the device's CSS size (small phone 360×740,
 phone 390×844, tablet 820×1180, laptop 1366×768, desktop 1920×1080, or "fill"), scaled down with
-`transform` to fit. The page inside still sees the real width, so its media queries behave as on
+`transform` to fit ("Fit"), or shown 1:1 with the stage scrolling ("Actual size"). The page inside still sees the real width, so its media queries behave as on
 the device. Rotate swaps width and height. On a real phone the workbench drops the frame and the
 preview fills the screen. The question page reports student events and Previous/Next to the
 workbench with `postMessage` (same origin only); the workbench lists the events.
@@ -82,3 +82,18 @@ UI strings in `static/i18n/{ar,en}.json` (Arabic by default; `?lang=en` switches
 a cookie). Type and level names come from `viewer/registry/*.json` (copied from Online_Bank), style
 and difficulty names from Q_Reviewer's wording. The question's direction follows its own
 `language`, independent of the UI language.
+
+### 2.9 A big, clear preview (user request, 2026-12-02)
+The device was shown at 54–71 %: the stage lost its height to a demo banner, a two-row toolbar and
+the event log under it. Now:
+- **one toolbar row**: devices (icons; names when there is room, via a container query), rotate,
+  Fit / Actual size, the size and zoom (`390 × 844 · 89%`), then view mode, a ⚙ menu (tries,
+  shuffle, details), events, open in a new window, focus;
+- the demo notice moved into the sidebar; **☰ hides the list** on wide screens (remembered);
+- **events open as a side panel** beside the device (over the stage on narrow screens);
+- **⛶ focus mode**: only the toolbar and the stage, full screen when the browser allows (Esc leaves);
+- the size caption is in the toolbar, never over the device; device frames are thin (10–14 px
+  bezels), with no notch drawn over the app's top bar;
+- Fit never scales above 100 % (the real size is the sharpest).
+At 1440×900 with the list shown: phone 89 % (was 71–79 %), laptop 98 % (was 59 %), tablet 63 %
+(portrait tablets are limited by the screen height; rotate for landscape).

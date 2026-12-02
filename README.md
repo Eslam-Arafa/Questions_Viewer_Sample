@@ -10,7 +10,8 @@ A reference viewer for the questions in **Online_Bank**, for the developers of a
 - **Student mode:** answer, Check, limited tries; **each wrong try unlocks the next hint** (the hint
   ladder); feedback after each try, then the full solution.
   **Answer-key mode:** everything at once, plus the raw JSON record.
-- **Device preview:** small phone, phone, tablet, laptop, desktop or fill, with rotation. The
+- **Device preview:** small phone, phone, tablet, laptop, desktop or fill, with rotation, Fit or
+  actual size, and a focus mode (full screen). ☰ hides the list to give the device more room. The
   question page itself is responsive.
 - Arabic and English interface.
 

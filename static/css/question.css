@@ -185,3 +185,8 @@ span[dir="ltr"].wrap { white-space: normal; }
 @media (max-width: 420px) {
   .qv-tries > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+/* landscape phones: little height, so a slimmer action bar */
+@media (max-height: 500px) {
+  .qv-actions { padding-block: 0.35rem calc(0.35rem + env(safe-area-inset-bottom)); gap: 0.35rem; }
+  .qv-actions .qv-feedback { padding-block: 0.3rem; }
+}

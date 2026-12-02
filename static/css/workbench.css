@@ -1,24 +1,30 @@
-/* workbench.css: the developer workbench (index.html) around the device frame. */
+/* workbench.css: the developer workbench (index.html). The device stage gets every pixel it can:
+   one slim toolbar, the list can be hidden, events open beside the device, focus mode fills the screen. */
 body.wb-page { margin: 0; background: var(--bg); height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+[hidden] { display: none !important; } /* hidden always wins over display: grid / flex */
 .muted { color: var(--muted); }
 .small { font-size: 0.8rem; }
 .error { color: var(--bad); }
 
-.topbar { display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 1rem; background: var(--surface); border-block-end: 1px solid var(--border); }
-.brand { flex: 1; min-width: 0; }
-.brand h1 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+/* --- top bar ------------------------------------------------------------------------------ */
+.topbar { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.8rem; background: var(--surface); border-block-end: 1px solid var(--border); }
+.brand { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 0.8rem; }
+.brand h1 { margin: 0; font-size: 1.05rem; line-height: 1.3; white-space: nowrap; }
 .subtitle { margin: 0; color: var(--muted); font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.source-badge { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+.source-badge { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.6rem; border-radius: 999px; white-space: nowrap; }
 .source-badge.demo { background: var(--warn-50); color: var(--label); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
 .source-badge.online_bank { background: var(--ok-50); color: #065f46; border: 1px solid var(--ok-100); }
-.demo-note { margin: 0; padding: 0.35rem 1rem; font-size: 0.8rem; background: var(--warn-50); color: var(--label); border-block-end: 1px solid var(--border); }
-.btn.icon { min-width: 40px; min-height: 40px; padding: 0.3rem 0.6rem; font-size: 1.05rem; text-decoration: none; }
+.btn.icon { min-width: 38px; min-height: 38px; padding: 0.25rem 0.55rem; font-size: 1.05rem; text-decoration: none; }
 .btn.small { min-height: 30px; padding: 0.15rem 0.6rem; font-size: 0.8rem; }
-.lang-btn { text-decoration: none; min-height: 38px; }
-.menu-btn, .close-btn { display: none; }
+.lang-btn { text-decoration: none; min-height: 36px; padding-block: 0.2rem; font-size: 0.9rem; }
+.close-btn { display: none; }
 
-.wb { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(18rem, 22rem) 1fr; }
-.sidebar { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; background: var(--surface); border-inline-end: 1px solid var(--border); }
+/* --- sidebar (hidden on desktop with ☰, a drawer on small screens) ------------------------ */
+.wb { flex: 1; min-height: 0; display: grid; grid-template-columns: 20rem 1fr; transition: grid-template-columns 0.2s ease; }
+.sidebar-hidden .wb { grid-template-columns: 0 1fr; }
+.sidebar-hidden .sidebar { visibility: hidden; }
+.sidebar { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow-y: auto; background: var(--surface); border-inline-end: 1px solid var(--border); }
+.demo-note { margin: 0; padding: 0.5rem 0.9rem; font-size: 0.78rem; background: var(--warn-50); color: var(--label); border-block-end: 1px solid var(--border); }
 .panel { padding: 0.8rem 0.9rem; }
 .panel + .panel { border-block-start: 1px solid var(--border); }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-block-end: 0.4rem; }
@@ -54,58 +60,96 @@ select { font: inherit; font-size: 0.85rem; padding: 0.35rem 0.4rem; min-height:
 .list-status { margin: 0.4rem 0; }
 .more-btn { width: 100%; margin-block-start: 0.5rem; }
 
-.stage-wrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; padding: 0.5rem 0.8rem; background: var(--surface); border-block-end: 1px solid var(--border); font-size: 0.85rem; }
+/* --- toolbar: one row ----------------------------------------------------------------------- */
+.stage-wrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); container-type: inline-size; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; padding: 0.4rem 0.7rem; background: var(--surface); border-block-end: 1px solid var(--border); font-size: 0.85rem; }
 .toolbar-gap { flex: 1; }
 .segmented { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
-.segmented button { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; background: none; padding: 0.3rem 0.6rem; min-height: 34px; border-radius: 7px; font: inherit; font-size: 0.82rem; color: var(--text-2); cursor: pointer; }
-.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--primary-600); font-weight: 700; box-shadow: 0 1px 3px rgba(15,23,42,.12); }
-.opt { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
-.opt select { min-height: 30px; padding-block: 0.1rem; }
+.segmented button { display: inline-flex; align-items: center; gap: 0.3rem; border: 0; background: none; padding: 0.25rem 0.6rem; min-height: 32px; border-radius: 7px; font: inherit; font-size: 0.82rem; color: var(--text-2); cursor: pointer; white-space: nowrap; }
+.segmented button:hover { color: var(--primary-600); }
+.segmented button[aria-pressed="true"] { background: var(--primary); color: #fff; font-weight: 700; box-shadow: 0 1px 3px rgba(15,23,42,.18); }
+.segmented .ico { font-size: 1rem; line-height: 1; }
+.btn.icon[aria-pressed="true"], .btn.icon[aria-expanded="true"] { background: var(--primary-50); border-color: var(--primary); color: var(--primary-600); }
+.settings { position: relative; }
+.settings > summary { list-style: none; cursor: pointer; }
+.settings > summary::-webkit-details-marker { display: none; }
+.settings[open] > summary { background: var(--primary-50); border-color: var(--primary); }
+.settings-pop {
+  position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 30; display: grid; gap: 0.6rem; min-width: 14rem;
+  padding: 0.8rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: 0 10px 30px rgba(15,23,42,.18);
+}
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; white-space: nowrap; }
+.opt select { min-height: 32px; padding-block: 0.1rem; }
+.events-btn { position: relative; }
+.events-btn .count { position: absolute; top: -6px; inset-inline-end: -6px; min-width: 1.2rem; padding: 0 0.3rem; border-radius: 999px; background: var(--primary); color: #fff; font-size: 0.68rem; line-height: 1.2rem; }
+.events-btn .count:empty, .events-btn .count[data-n="0"] { display: none; }
 
-.stage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; padding: 14px;
-  background: radial-gradient(circle at 50% 30%, #e9edf7, #d9dfec); }
-.stage-empty { color: var(--muted); }
-.device { position: relative; background: #111827; overflow: hidden; box-shadow: 0 10px 40px rgba(15,23,42,.35); }
-.device iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
-.device.phone { border-radius: 34px; padding: 12px; }
-.device.tablet { border-radius: 26px; padding: 16px; }
-.device.laptop, .device.desktop { border-radius: 10px; padding: 8px; }
-.device:not(.fit) iframe { top: var(--b, 12px); left: var(--b, 12px); }
-.device.phone { --b: 12px; } .device.tablet { --b: 16px; } .device.laptop, .device.desktop { --b: 8px; }
-.device.fit { width: 100%; height: 100%; border-radius: var(--radius-sm); box-shadow: 0 2px 10px rgba(15,23,42,.12); background: #fff; }
+/* --- the stage ------------------------------------------------------------------------------ */
+.stage { flex: 1; min-height: 0; display: flex; background: radial-gradient(ellipse at 50% 35%, #eef1f8 0%, #dde3ef 70%); }
+.stage-main { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: auto; display: grid; padding: 12px; }
+.stage-main.actual { padding: 24px; }
+.stage-empty { margin: auto; display: grid; justify-items: center; gap: 0.6rem; color: var(--muted); font-size: 1rem; text-align: center; }
+.stage-empty span { font-size: 3rem; opacity: 0.35; }
+.device-wrap { margin: auto; display: flex; flex-direction: column; align-items: center; }
+/* device name, size and zoom, in the toolbar (never over the device) */
+.device-caption { font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.device { position: relative; flex: none; overflow: hidden; background: #0b1220; box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 18px 50px rgba(15,23,42,.35), 0 4px 12px rgba(15,23,42,.2); }
+.device iframe { position: absolute; top: var(--b); left: var(--b); border: 0; background: #fff; transform-origin: 0 0; }
+/* bezels: --b is the frame on each side (workbench.js uses the same numbers) */
+.device.phone { --b: 10px; border-radius: 40px; }
+.device.phone iframe { border-radius: 30px; }
+/* no notch drawn over the screen: it would hide the app's own top bar */
+.device.tablet { --b: 14px; border-radius: 28px; }
+.device.tablet iframe { border-radius: 12px; }
+.device.laptop, .device.desktop { --b: 10px; border-radius: 12px; }
+.device.laptop iframe, .device.desktop iframe { border-radius: 4px; }
+.device.fit { --b: 0px; width: 100%; height: 100%; border-radius: var(--radius-sm); background: #fff; box-shadow: 0 2px 10px rgba(15,23,42,.12); }
+.device-wrap.fit { width: 100%; height: 100%; margin: 0; }
+.device-wrap.fit .device { flex: 1; }
 .device.fit iframe { position: static; width: 100%; height: 100%; }
 
-.events { background: var(--surface); border-block-start: 1px solid var(--border); padding: 0.35rem 0.9rem; font-size: 0.82rem; max-height: 35vh; overflow: auto; }
-.events summary { cursor: pointer; padding-block: 0.25rem; }
-.events-log { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.2rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.75rem; }
-.events-log li { display: flex; gap: 0.6rem; flex-wrap: wrap; padding: 0.2rem 0.4rem; background: var(--surface-2); border-radius: 6px; }
+/* --- events: a panel beside the device, not under it ---------------------------------------- */
+.events-panel { flex: none; width: min(24rem, 40%); display: flex; flex-direction: column; min-height: 0; background: var(--surface); border-inline-start: 1px solid var(--border); }
+.events-panel[hidden] { display: none; }
+.events-head { display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.6rem 0.8rem; border-block-end: 1px solid var(--border); }
+.events-head > div { flex: 1; min-width: 0; }
+.events-head h2 { margin: 0; font-size: 0.9rem; }
+.events-head p { margin: 0; }
+.events-log { flex: 1; overflow: auto; list-style: none; margin: 0; padding: 0.6rem; display: grid; align-content: start; gap: 0.35rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.74rem; }
+.events-log li { display: grid; gap: 0.1rem; padding: 0.35rem 0.5rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; animation: qv-in 0.2s ease-out; }
 .events-log time { color: var(--muted); }
 .events-log b { color: var(--primary-600); }
-.events-log code { overflow-wrap: anywhere; }
+.events-log code { overflow-wrap: anywhere; color: var(--text-2); }
 
-/* --- the workbench itself is responsive too ---------------------------------------------- */
-@media (max-width: 1100px) { .segmented.devices .lbl { display: none; } }
+/* --- focus mode: only the toolbar and the stage -------------------------------------------- */
+.focus .topbar, .focus .sidebar, .focus .scrim { display: none; }
+.focus .wb { grid-template-columns: 1fr; }
+
+/* --- the workbench itself is responsive too ------------------------------------------------- */
+/* the toolbar stays one row: device names give way to icons when the stage is narrower */
+@container (max-width: 1180px) { .segmented.devices .lbl { display: none; } .segmented.devices button { padding-inline: 0.55rem; } }
+@container (max-width: 640px) { .zooms, .device-caption { display: none; } }
+@media (max-width: 1100px) { .subtitle { display: none; } }
 @media (max-width: 900px) {
-  .wb { grid-template-columns: 1fr; }
-  .menu-btn, .close-btn { display: inline-flex; }
-  .sidebar { position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 20; width: min(88vw, 22rem); transform: translateX(-105%); transition: transform 0.2s ease; box-shadow: 0 0 40px rgba(15,23,42,.25); }
+  .wb, .sidebar-hidden .wb { grid-template-columns: 1fr; }
+  .close-btn { display: inline-flex; }
+  .sidebar, .sidebar-hidden .sidebar { visibility: visible; position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 40; width: min(88vw, 22rem); transform: translateX(-105%); transition: transform 0.2s ease; box-shadow: 0 0 40px rgba(15,23,42,.25); }
   [dir="rtl"] .sidebar { transform: translateX(105%); }
   .drawer-open .sidebar { transform: none; }
-  .scrim { position: fixed; inset: 0; z-index: 10; background: rgba(15,23,42,.35); }
-  .subtitle { display: none; }
-  .toolbar { gap: 0.4rem; }
-  .toolbar-gap { display: none; }
+  .scrim { position: fixed; inset: 0; z-index: 35; background: rgba(15,23,42,.35); }
+  .events-panel { position: absolute; inset-block: 0; inset-inline-end: 0; z-index: 20; width: min(24rem, 90%); box-shadow: -10px 0 30px rgba(15,23,42,.2); }
+  .stage { position: relative; }
 }
 @media (max-width: 560px) {
   /* on a real phone the frame is pointless: the preview fills the screen */
-  .devices, #rotate-btn, #device-size, .opt.secondary, #open-btn, .demo-note { display: none; }
-  .lang-btn { min-height: 34px; padding: 0.2rem 0.6rem; font-size: 0.85rem; }
-  .toolbar { padding: 0.35rem 0.6rem; }
-  .topbar { padding-block: 0.35rem; }
-  .brand h1 { font-size: 1rem; }
-  .events { max-height: 25vh; }
-  .stage { padding: 0; }
-  .device, .device.phone, .device.tablet, .device.laptop, .device.desktop { width: 100% !important; height: 100% !important; border-radius: 0; padding: 0; box-shadow: none; }
-  .device iframe { position: static !important; width: 100% !important; height: 100% !important; transform: none !important; }
+  .devices, #rotate-btn, .zooms, #open-btn, #focus-btn, .subtitle { display: none; }
+  .toolbar { padding: 0.3rem 0.5rem; }
+  .brand h1 { font-size: 0.95rem; }
+  .lang-btn { min-height: 32px; padding: 0.1rem 0.5rem; font-size: 0.8rem; }
+  .stage-main { padding: 0; }
+  .device-wrap, .device-wrap.fit { width: 100%; height: 100%; margin: 0; }
+  .device-caption { display: none; }
+  .device, .device.phone, .device.tablet, .device.laptop, .device.desktop { --b: 0px; width: 100% !important; height: 100% !important; border-radius: 0; box-shadow: none; }
+  .device::before { display: none; }
+  .device iframe { position: static !important; width: 100% !important; height: 100% !important; transform: none !important; border-radius: 0 !important; }
 }
