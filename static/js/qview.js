@@ -7,7 +7,7 @@
  *
  *   const view = QView.mount(element, question, {
  *     mode: "practice", tries: undefined,  // undefined = automatic: one per hint + 1
- *     shuffle: false, showMeta: true,
+ *     shuffle: false,                   // the answer key also shows type, style, levels, ID, JSON
  *     t: (key, vars) => text,           // the app's UI strings (static/i18n/*.json)
  *     labels: {...},                    // type / level names (viewer/registry.py)
  *     onEvent: (name, detail) => {},    // answer_checked, hint_shown, answer_revealed, ...
@@ -53,7 +53,7 @@
   }
 
   function mount(host, q, opts) {
-    const o = { mode: "practice", tries: undefined, shuffle: false, showMeta: true, onEvent: () => {}, ...opts };
+    const o = { mode: "practice", tries: undefined, shuffle: false, onEvent: () => {}, ...opts };
     const t = o.t || ((k) => k);
     const labels = o.labels || { types: {}, levels: {}, level_order: {}, difficulties: [] };
     const c = q.content || {};
@@ -100,8 +100,10 @@
       return fig;
     }
 
+    // "Choose one" repeats the question's own header ("اختر الإجابة الصحيحة"), so it shows only when
+    // there is none; for multiple choice it always shows: it says there can be several answers.
     function instruction() {
-      if (q.type === "mcq_single" || q.type === "true_false") return t("q.choose_one");
+      if (q.type === "mcq_single" || q.type === "true_false") return c.question_header ? null : t("q.choose_one");
       if (q.type === "mcq_multiple") {
         return q.style === "select_exactly_n" ? t("q.choose_n", { n: C.correctIndexes(q).length }) : t("q.choose_many");
       }
@@ -201,7 +203,9 @@
         instruction() ? h("p", { class: "qv-instruction" }, instruction()) : null,
         h("div", { dir: qdir, lang: qlang }, answerArea()));
       put(article, 
-        o.showMeta ? meta() : "",
+        // Students never see the question's metadata (type, style, difficulty, cognitive level, ID):
+        // it is for teachers and developers (docs/ux-recommendations.md §5)
+        review ? meta() : "",
         // hints sit between the question and the answers: read the hint, then the options right under it
         body, hints, form, solution,
         // the feedback sits in the sticky action bar: right after "Check" it is in view, under the thumb

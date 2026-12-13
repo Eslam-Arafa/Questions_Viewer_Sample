@@ -23,10 +23,10 @@
   const state = {
     device: saved.device in DEVICES ? saved.device : "phone", rotated: !!saved.rotated,
     mode: saved.mode === "review" ? "review" : "practice", tries: saved.tries || "auto", shuffle: !!saved.shuffle,
-    meta: saved.meta !== false, zoom: saved.zoom === "actual" ? "actual" : "fit", sidebar: saved.sidebar !== false,
+    zoom: saved.zoom === "actual" ? "actual" : "fit", sidebar: saved.sidebar !== false,
     node: null, questions: [], cursor: null, current: -1,
   };
-  const save = () => { try { localStorage.setItem("qv-settings", JSON.stringify({ device: state.device, rotated: state.rotated, mode: state.mode, tries: state.tries, shuffle: state.shuffle, meta: state.meta, zoom: state.zoom, sidebar: state.sidebar })); } catch (e) { /* private mode */ } };
+  const save = () => { try { localStorage.setItem("qv-settings", JSON.stringify({ device: state.device, rotated: state.rotated, mode: state.mode, tries: state.tries, shuffle: state.shuffle, zoom: state.zoom, sidebar: state.sidebar })); } catch (e) { /* private mode */ } };
 
   async function api(path, params) {
     const qs = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v !== "" && v != null));
@@ -150,7 +150,7 @@
     const q = state.questions[state.current];
     if (!q) return null;
     const p = new URLSearchParams({ id: q.id, mode: state.mode, tries: state.tries, shuffle: state.shuffle ? 1 : 0,
-                                    meta: state.meta ? 1 : 0, pos: state.current + 1, total: state.questions.length, lang: data.lang });
+                                    pos: state.current + 1, total: state.questions.length, lang: data.lang });
     return `/view?${p}`;
   }
 
@@ -251,10 +251,8 @@
   document.querySelectorAll("#modes button").forEach((b) => b.addEventListener("click", () => { state.mode = b.dataset.mode; save(); loadFrame(); }));
   $("o-tries").value = String(state.tries);
   $("o-shuffle").checked = state.shuffle;
-  $("o-meta").checked = state.meta;
   $("o-tries").addEventListener("change", (e) => { state.tries = e.target.value === "auto" ? "auto" : Number(e.target.value); save(); loadFrame(); });
   $("o-shuffle").addEventListener("change", (e) => { state.shuffle = e.target.checked; save(); loadFrame(); });
-  $("o-meta").addEventListener("change", (e) => { state.meta = e.target.checked; save(); loadFrame(); });
   // Style follows type: with a type chosen, only its styles; with "All", every style grouped by type.
   // A style that doesn't belong to the newly chosen type is cleared.
   function fillStyles() {
