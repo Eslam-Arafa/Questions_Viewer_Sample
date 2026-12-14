@@ -47,7 +47,7 @@ KaTeX is loaded from the jsDelivr CDN.
 | URL | What |
 |---|---|
 | `/` | The workbench: browse the curriculum, filter, pick a question, preview it on a device, watch the student events. `?node=<path_id>&q=<id>` opens a place directly (the URL follows your clicks, so it can be shared). |
-| `/view?id=<id or num_id>` | One question, as an app screen. Options: `mode=practice\|review`, `tries=auto\|1..3` (auto: one per hint + 1), `shuffle=1`, `meta=0`, `lang=ar\|en`. |
+| `/view?id=<id or num_id>` | One question, as an app screen. Options: `mode=practice\|review`, `tries=auto\|1..3` (auto: one per hint + 1), `shuffle=1`, `lang=ar\|en`. |
 | `/api/<path>` | Online_Bank's read endpoints (`cco/standards`, `cco/nodes/{path_id}[/children\|/los]`, `questions`, `questions/{id}`, `stats`), forwarded with the key. |
 
 ## Use the question component in your app

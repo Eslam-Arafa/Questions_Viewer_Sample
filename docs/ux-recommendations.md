@@ -7,7 +7,7 @@ Two views of a question:
 
 | View | For | What shows |
 |---|---|---|
-| **Student** (practice) | the app's learners | the question; a hint unlocked by each wrong try; feedback after each try; the solution at the end |
+| **Student** (practice) | the app's learners | the question only (no metadata, §5); a hint unlocked by each wrong try; feedback after each try; the solution at the end |
 | **Answer key** (review) | teachers, content checks, developers | everything at once, as teachers saw it in Q_Reviewer, plus the raw record |
 
 ## 1. The student's path through one question
@@ -130,3 +130,27 @@ was made with one more hint, so the score also says how much help was needed.
 
 Every event also carries `question_id`, `num_id`, `version`, `type`, `mode`, `hints_used` and
 `ms` (time since the question was shown). Store `id` + `version`: the content may change later.
+
+## 5. What a student never sees
+
+The question record carries data for teachers and developers. A student screen shows only what helps
+the student answer (user decision, 2026-12-13):
+
+| Field | Student screen | Why |
+|---|---|---|
+| `type`, `style` | **hidden** | Internal wording ("multiple choice (single answer)", "calculation", "odd one out"); some styles hint at how to solve. The instruction line says what to do. |
+| `cognitive` (framework, level) | **hidden** | A teacher's classification ("Remember", "Evaluate"), meaningless or discouraging to a student. |
+| `difficulty` | **hidden** | "Hard" before reading makes students give up; "Easy" makes them careless. An app may still use it to build quizzes, or show its own rating elsewhere. |
+| `id`, `num_id`, `version`, `lo_path_id`, dates | **hidden** | For the app and analytics (events carry them). |
+| `is_correct`, `is_true`, `accepted_answers`, `correction` | hidden **until the question ends** | They are the answer. |
+| `wrong_explanation` | after a wrong try (that option), or at the end | Teaches without revealing. |
+| `correct_answer_explanation`, `wrong_answers_explanation` | **at the end** | The solution. |
+| `tip1`, `tip2` | one per wrong try (the hint ladder, §1) | |
+| `question_header`, `question`, `figure`, the options' `text`, `blanks[].hint` | **shown** | What the student answers. `hint` is the first letter given by `first_letter_hint`. |
+
+The instruction line appears only where it adds something: always for multiple choice ("Choose all
+that apply", "Choose 2 answers"), and for single choice and true/false only when the question has no
+`question_header` (which already says "Choose the correct answer").
+
+In this sample, the **Answer key** view shows everything (type, style, levels, ID and the JSON record);
+**Student** view shows none of the metadata, whatever the settings.

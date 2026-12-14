@@ -106,3 +106,11 @@ The styles per type are the registry's, without the planned ones (`viewer/regist
 the same lists as the API reference §3); their names are the `style.*` strings. The filters sit one
 per row with the label beside the select, so long names stay readable, and each listed question
 shows its style next to its type. The demo source answers 422 for an unknown style, like the API.
+
+### 2.11 No metadata on the student screen (user decision, 2026-12-13)
+Student mode shows none of the question's metadata (type, style, difficulty, cognitive level, ID):
+it is for teachers and developers, and some of it discourages or hints (ux-recommendations.md §5).
+The answer key still shows all of it. The workbench's "Show details" setting (`meta=0`) is gone.
+The "Choose one answer" line shows only when the question has no header (the header already says it);
+multiple choice keeps its instruction.
+
